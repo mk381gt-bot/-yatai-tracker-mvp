@@ -1,5 +1,6 @@
 """Motion comic builder: panels + dialogue audio -> 1080x1920 mp4."""
 import subprocess, json, math, os, sys
+import vcap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +23,10 @@ P = [
     ("p7", [("11", "S", "やめよっか", 1.2), ("12", "B", "うん", 0.5)], 0.0, 1.5, (1.15, 1.05, .5, .5, .40, .55)),
     ("p8", [("13", "S", "……アイス\n食べたい", 1.5), ("14", "B", "わかる", 0.8)], 0.0, 4.0, (1.08, 1.00, .5, .5, .5, .5)),
 ]
+
+# top y of each caption (per panel, per line) chosen to keep faces clear
+POS = {"p2": [860, 1000], "p3": [1050, 1000], "p4": [1050, 150], "p5": [1150, 640],
+       "p6": [300, 520], "p7": [220, 300], "p8": [1130, 1130]}
 
 def load(name):
     im = Image.open(os.path.join(D, "panels", name + ".png")).convert("RGB")
@@ -75,9 +80,10 @@ def build():
         for lid, sp, txt, pause in lines:
             t += pause
             a = os.path.join(D, "audio", lid + ".mp3")
-            evs.append((t, sp, txt))
+            dd = dur(a)
+            evs.append((t, sp, txt, dd))
             audio.append((t, a))
-            t += dur(a)
+            t += dd
         t += tail
         tl.append((name, start, t, evs, mv))
     total = t + 0.3
@@ -97,19 +103,13 @@ def build():
             name, s, e, evs, (z0, z1, x0, x1, y0, y1) = tl[i]
             k = ease((ts - s) / (e - s))
             fr = frame_bg(imgs[name], z0 + (z1 - z0) * k, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k).convert("RGBA")
-            shown = [ev for ev in evs if ev[0] - 0.08 <= ts]
-            for j, (et, sp, txt) in enumerate(shown):
-                key = (txt, sp)
-                if key not in bubbles:
-                    bubbles[key] = bubble(txt, sp)
-                b = bubbles[key]
-                pop = min(max((ts - et + 0.08) / 0.18, 0), 1)
-                sc = 0.6 + 0.4 * (1 - (1 - pop) ** 3) + 0.06 * math.sin(pop * math.pi)
-                bb = b.resize((max(1, int(b.width * sc)), max(1, int(b.height * sc))), Image.BICUBIC)
-                # layout: first bubble upper area, second lower; sister left, brother right
-                bx = 50 if sp == "S" else W - b.width - 50
-                by = {"p5": [1230, 1560], "p8": [230, 560]}.get(name, [170, 500])[j]
-                fr.alpha_composite(bb, (int(bx + (b.width - bb.width) / 2), int(by + (b.height - bb.height) / 2)))
+            for j, (et, sp, txt, dd) in enumerate(evs):
+                if ts < et - 0.05:
+                    continue
+                top = POS[name][j]
+                lay = vcap.layer(txt, "L" if sp == "S" else "R", top, ts - et + 0.05, dd, hold=3.5 if name == "p8" else 1.2)
+                if lay is not None:
+                    fr.alpha_composite(lay)
             return fr
         fr = render(idx)
         name, s, e, *_ = tl[idx]
