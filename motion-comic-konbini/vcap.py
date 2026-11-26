@@ -30,7 +30,7 @@ def _glyph(ch):
     return im
 
 
-def layer(text, side, top, age, speak_dur, hold=1.2, fade=1.6):
+def layer(text, side, top, age, speak_dur, hold=1.2, fade=1.6, tilt=0.0):
     """side: 'L' or 'R'. top: y of first char. age: seconds since the line started."""
     cols = text.split("\n")
     total = sum(len(c) for c in cols)
@@ -56,6 +56,10 @@ def layer(text, side, top, age, speak_dur, hold=1.2, fade=1.6):
         p = out_t / fade
         rise, blur, fa = 90 * p * p + 30 * p, 7 * p, 1 - p
     rise += 6 * min(age, speak_dur + hold) / (speak_dur + hold)  # tiny float while visible
+    if tilt:
+        xs = [40 + i * COLW for i in range(len(cols))] if side == "L" else [W - 150 - i * COLW for i in range(len(cols))]
+        cx0 = (min(xs) + max(xs) + 110) / 2
+        alpha_mask = alpha_mask.rotate(tilt, resample=Image.BICUBIC, center=(cx0, top))
     m = alpha_mask.transform((W, H), Image.AFFINE, (1, 0, 0, 0, 1, rise))
     if blur:
         m = m.filter(ImageFilter.GaussianBlur(blur))

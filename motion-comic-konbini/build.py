@@ -28,6 +28,11 @@ P = [
 POS = {"p2": [860, 1000], "p3": [1050, 1000], "p4": [1050, 150], "p5": [1150, 640],
        "p6": [300, 520], "p7": [220, 300], "p8": [1130, 1130]}
 
+# slight tilt per caption (degrees, + = counter-clockwise); varied so it feels hand-placed
+TILT = {("p2", 0): 6, ("p2", 1): -4, ("p3", 0): 4, ("p3", 1): -7, ("p4", 0): 7, ("p4", 1): -5,
+        ("p5", 0): 5, ("p5", 1): -6, ("p6", 0): 8, ("p6", 1): -6, ("p7", 0): 4, ("p7", 1): -8,
+        ("p8", 0): 6, ("p8", 1): -9}
+
 def load(name):
     im = Image.open(os.path.join(D, "panels", name + ".png")).convert("RGB")
     s = max(W / im.width, H / im.height)
@@ -107,7 +112,7 @@ def build():
                 if ts < et - 0.05:
                     continue
                 top = POS[name][j]
-                lay = vcap.layer(txt, "L" if sp == "S" else "R", top, ts - et + 0.05, dd, hold=3.5 if name == "p8" else 1.2)
+                lay = vcap.layer(txt, "L" if sp == "S" else "R", top, ts - et + 0.05, dd, hold=3.5 if name == "p8" else 1.2, tilt=TILT.get((name, j), 5 if sp == "S" else -5))
                 if lay is not None:
                     fr.alpha_composite(lay)
             return fr
