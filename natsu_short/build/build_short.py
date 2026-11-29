@@ -62,9 +62,14 @@ fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{EN
 inp+=["-stream_loop","1","-i",A("cicadas.mp3")]
 fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END},volume=0.12,afade=in:st=0:d=2,afade=out:st=36:d=3[ac]"); labels.append("ac"); j+=1
 BGM=os.environ.get("BGM",A("bgm.mp3"))   # BGM=none で無し、BGM=ファイルで差し替え
+# 声が入っている間は BGM を下げる（動画の秒 = BGMの秒 + 8）
+SPEECH=[(9.0,17.0),(21.3,24.6),(26.0,32.4)]
+HI=float(os.environ.get("BGMVOL","0.30")); LO=HI*0.55
+duck="+".join(f"clip(min((t+8-{a-0.4})/0.4,({b+0.4}-(t+8))/0.4),0,1)" for a,b in SPEECH)
+VOLEXPR=f"{HI}-({HI-LO})*min(1,{duck})"
 if BGM!="none":
   inp+=["-i",BGM]
-  fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END-8},volume=0.30,afade=in:st=0:d=2.5,afade=out:st={END-8-3}:d=3,adelay=8000|8000[ab]"); labels.append("ab")
+  fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END-8},volume='{VOLEXPR}':eval=frame,afade=in:st=0:d=2.5,afade=out:st={END-8-3}:d=3,adelay=8000|8000[ab]"); labels.append("ab")
 fc.append("".join(f"[{l}]" for l in labels)+f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{END},alimiter=limit=0.9[aout]")
 out=os.path.join(R,"build",os.environ.get("OUTNAME","natsu_short_final")+".mp4")
 subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map","[vout]","-map","[aout]",
