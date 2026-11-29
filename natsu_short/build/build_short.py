@@ -61,10 +61,12 @@ fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{EN
           f"afade=in:st=0:d=1.5,afade=out:st=37.5:d=2.5[aw]"); labels.append("aw"); j+=1
 inp+=["-stream_loop","1","-i",A("cicadas.mp3")]
 fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END},volume=0.12,afade=in:st=0:d=2,afade=out:st=36:d=3[ac]"); labels.append("ac"); j+=1
-inp+=["-i",A("bgm.mp3")]
-fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END-8},volume=0.30,afade=in:st=0:d=2.5,afade=out:st={END-8-3}:d=3,adelay=8000|8000[ab]"); labels.append("ab")
+BGM=os.environ.get("BGM",A("bgm.mp3"))   # BGM=none で無し、BGM=ファイルで差し替え
+if BGM!="none":
+  inp+=["-i",BGM]
+  fc.append(f"[{ai+j}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{END-8},volume=0.30,afade=in:st=0:d=2.5,afade=out:st={END-8-3}:d=3,adelay=8000|8000[ab]"); labels.append("ab")
 fc.append("".join(f"[{l}]" for l in labels)+f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{END},alimiter=limit=0.9[aout]")
-out=os.path.join(R,"build","natsu_short_final.mp4")
+out=os.path.join(R,"build",os.environ.get("OUTNAME","natsu_short_final")+".mp4")
 subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map","[vout]","-map","[aout]",
     "-c:v","libx264","-crf","18","-preset","medium","-r","30","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",str(END),out],check=True)
 light=out.replace(".mp4","_light.mp4")
