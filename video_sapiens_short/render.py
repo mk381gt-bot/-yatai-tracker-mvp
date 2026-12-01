@@ -6,6 +6,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
+import os
+VO = os.environ.get("VO", "vo")
+OUT = os.environ.get("OUT", "video_only.mp4")
 SB = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
 SK = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
 GB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -21,12 +24,26 @@ RED = (200, 72, 58); GREY = (150, 150, 150); LINE = (170, 155, 125)
 
 # ---- ナレーションの時刻 ----
 DUR = [float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-        "-of", "csv=p=0", f"vo/{i:02d}.mp3"]).decode()) for i in range(1, 11)]
-GAP_BEFORE = [0.6, 0.5, 0.6, 0.35, 0.7, 0.7, 0.5, 1.0, 0.5, 1.1]
+        "-of", "csv=p=0", f"{VO}/{i:02d}.mp3"]).decode()) for i in range(1, 11)]
+GAP_BEFORE = [0.6, 0.5, 0.6, 0.35, 0.7, 0.7, 0.5, 1.0, 0.5, 1.1] if VO == "vo" else [0.6, 0.6, 0.7, 0.4, 0.8, 0.8, 0.6, 1.4, 0.6, 1.2]
 T = []; t = 0
 for g, d in zip(GAP_BEFORE, DUR):
     t += g; T.append(t); t += d
 TOTAL = t + 2.6
+
+# 演出のタイミングは最初の音声（v2）基準の秒で書いてある。
+# 別の音声では、文中の間（ま）を目印に区切りごとに伸縮して合わせる。
+OLD_DUR = [4.414694, 2.951837, 5.799184, 3.369796, 5.146122, 10.527347, 7.183673, 1.515102, 2.455510, 6.217143]
+ANCHORS = {  # 行番号: (v2の目印秒, 新音声の目印秒) ※ v4 用
+    5: ([0, 2.06, 3.86, 5.33, 8.13], [0, 1.24, 2.84, 3.68, 5.78]),
+    6: ([0, 1.78, 4.57, 5.52], [0, 1.53, 3.54, 4.21]),
+    9: ([0, 1.53, 3.94], [0, 0.83, 3.03]),
+}
+def at(i, x):
+    if x < 0 or VO == "vo": return T[i] + x
+    if x >= OLD_DUR[i]: return T[i] + DUR[i] + (x - OLD_DUR[i])
+    o, n = ANCHORS.get(i, ([0], [0]))
+    return T[i] + float(np.interp(x, o + [OLD_DUR[i]], n + [DUR[i]]))
 LINES = open("lines.txt").read().strip().split("\n")
 
 def ease(x):
@@ -128,20 +145,20 @@ def s1_title(lay, t):  # L1
     sa = 1 - prog(t, a1 - 0.35, 0.35)
     if t > a1: return
     pop(lay, t, 0.15, (W / 2, 560), "なぜ、", F(SB, 84), DIM)
-    pop(lay, t, T[0] + 0.3, (W / 2, 700), "サピエンスだけが", F(SK, 112), WHITE)
-    pop(lay, t, T[0] + 1.5, (W / 2, 850), "生き残ったのか。", F(SK, 112), GOLD)
+    pop(lay, t, at(0, 0.3), (W / 2, 700), "サピエンスだけが", F(SK, 112), WHITE)
+    pop(lay, t, at(0, 1.5), (W / 2, 850), "生き残ったのか。", F(SK, 112), GOLD)
     names = ["ネアンデルタール人", "デニソワ人", "フローレス原人", "ホモ・サピエンス"]
     for k, n in enumerate(names):
         y = 1060 + k * 78; f = F(GB, 46)
-        p = prog(t, T[0] + 0.4 + k * 0.18, 0.4)
-        fade = prog(t, T[0] + 2.4, 0.6) if k < 3 else 0
+        p = prog(t, at(0, 0.4) + k * 0.18, 0.4)
+        fade = prog(t, at(0, 2.4), 0.6) if k < 3 else 0
         col = GOLD if k == 3 else WHITE
         al = p * (1 - 0.72 * fade) * sa
         txt(lay, (W / 2, y), n, f, col, a=al, rise=p)
         if k < 3:
             wdt = ImageDraw.Draw(lay).textlength(n, font=f)
             if fade > 0:
-                strike(lay, t, T[0] + 2.4 + k * 0.12, (W / 2 - wdt / 2 - 10, y + 4, W / 2 + wdt / 2 + 10), col=(140, 60, 52), w=5)
+                strike(lay, t, at(0, 2.4) + k * 0.12, (W / 2 - wdt / 2 - 10, y + 4, W / 2 + wdt / 2 + 10), col=(140, 60, 52), w=5)
     # 全体のフェードアウトは最後に掛ける（lay を後で乗算）
     return sa
 
@@ -150,9 +167,9 @@ def s2_why(lay, t):  # L2
     if not (a <= t <= b): return
     sa = scene_alpha(t, a, b)
     sub = Image.new("RGBA", (W, H))
-    pop(sub, t, T[1] + 0.0, (W / 2, 700), "頭が良かったから？", F(SK, 96), WHITE)
-    pop(sub, t, T[1] + 1.45, (W / 2, 900), "強かったから？", F(SK, 96), WHITE)
-    pop(sub, t, T[1] + 2.4, (W / 2, 1120), "── よく語られる「強さの物語」", F(GM, 40), DIM)
+    pop(sub, t, at(1, 0.0), (W / 2, 700), "頭が良かったから？", F(SK, 96), WHITE)
+    pop(sub, t, at(1, 1.45), (W / 2, 900), "強かったから？", F(SK, 96), WHITE)
+    pop(sub, t, at(1, 2.4), (W / 2, 1120), "── よく語られる「強さの物語」", F(GM, 40), DIM)
     return sub, sa
 
 def s3_compare(lay, t):  # L3, L4
@@ -163,18 +180,18 @@ def s3_compare(lay, t):  # L3, L4
     pop(sub, t, a + 0.4, (W / 2, 575), "弱かったのか？", F(SK, 80), WHITE)
     X, BW = 400, 470
     # 脳の大きさ
-    p1 = prog(t, T[2] + 1.6, 1.0)
-    txt(sub, (W / 2, 712), "脳の大きさ", F(GB, 42), DIM, a=prog(t, T[2] + 1.2, 0.4))
-    if t > T[2] + 1.2:
+    p1 = prog(t, at(2, 1.6), 1.0)
+    txt(sub, (W / 2, 712), "脳の大きさ", F(GB, 42), DIM, a=prog(t, at(2, 1.2), 0.4))
+    if t > at(2, 1.2):
         bar(sub, X, 780, BW, 46, 0.86 * p1, WHITE, 1, "サピエンス", "")
         bar(sub, X, 850, BW, 46, 0.95 * p1, GOLD, 1, "ネアンデルタール", "むしろ大きい？")
     # 体格・力
-    p2 = prog(t, T[3] + 0.3, 1.0)
+    p2 = prog(t, at(3, 0.3), 1.0)
     txt(sub, (W / 2, 982), "体格・力", F(GB, 42), DIM, a=prog(t, T[3] - 0.1, 0.4))
     if t > T[3] - 0.1:
         bar(sub, X, 1050, BW, 46, 0.70 * p2, WHITE, 1, "サピエンス", "")
         bar(sub, X, 1120, BW, 46, 0.95 * p2, GOLD, 1, "ネアンデルタール", "がっしり")
-    txt(sub, (W - 70, 1205), "※傾向を示すイメージ・諸説あり", F(GM, 26), DIM, a=prog(t, T[2] + 2, 0.5), anchor="rm", shadow=False)
+    txt(sub, (W - 70, 1205), "※傾向を示すイメージ・諸説あり", F(GM, 26), DIM, a=prog(t, at(2, 2), 0.5), anchor="rm", shadow=False)
     return sub, sa
 
 def s4_not_strength(lay, t):  # L5
@@ -183,22 +200,22 @@ def s4_not_strength(lay, t):  # L5
     sa = scene_alpha(t, a, b); sub = Image.new("RGBA", (W, H))
     pop(sub, t, T[4], (W / 2, 640), "勝敗を分けたのは", F(SB, 72), DIM)
     f = F(SK, 130); s = "個体の強さ"
-    pop(sub, t, T[4] + 1.3, (W / 2, 830), s, f, WHITE)
+    pop(sub, t, at(4, 1.3), (W / 2, 830), s, f, WHITE)
     wdt = ImageDraw.Draw(sub).textlength(s, font=f)
-    strike(sub, t, T[4] + 2.7, (W / 2 - wdt / 2 - 20, 838, W / 2 + wdt / 2 + 20), w=12, dur=0.4)
-    pop(sub, t, T[4] + 3.0, (W / 2, 1030), "ではなかった？", F(SB, 72), GOLD)
+    strike(sub, t, at(4, 2.7), (W / 2 - wdt / 2 - 20, 838, W / 2 + wdt / 2 + 20), w=12, dur=0.4)
+    pop(sub, t, at(4, 3.0), (W / 2, 1030), "ではなかった？", F(SB, 72), GOLD)
     return sub, sa
 
 NODES = [("母", -90, 1.0), ("祖母", -18, 2.9), ("仲間", 54, 4.6), ("仲間", 126, 5.2), ("仲間", 198, 5.8)]
 CX, CY, R = W / 2, 860, 290
 def s5_network(lay, t):  # L6, L7(前半)
-    a, b = T[5] - 0.25, T[6] + 3.9
+    a, b = T[5] - 0.25, at(6, 3.9)
     if not (a <= t <= b): return
     sa = scene_alpha(t, a, b); sub = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(sub)
-    weak = prog(t, T[6] + 0.3, 0.5)  # 「誰かが弱っても」
-    guard = prog(t, T[6] + 1.9, 0.5)  # 「群れが子どもを守る」
-    for k, (name, ang, at) in enumerate(NODES):
-        p = prog(t, T[5] + at, 0.5)
+    weak = prog(t, at(6, 0.3), 0.5)  # 「誰かが弱っても」
+    guard = prog(t, at(6, 1.9), 0.5)  # 「群れが子どもを守る」
+    for k, (name, ang, nt) in enumerate(NODES):
+        p = prog(t, at(5, nt), 0.5)
         if p <= 0: continue
         x = CX + R * math.cos(math.radians(ang)); y = CY + R * math.sin(math.radians(ang))
         dim = weak if k == 0 else 0
@@ -216,24 +233,24 @@ def s5_network(lay, t):  # L6, L7(前半)
         d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(20, 22, 26, int(240 * p)), outline=col + (int(255 * p),), width=5)
         d.text((x, y), name, font=F(GB, 44 if len(name) == 1 else 38), fill=col + (int(255 * p),), anchor="mm")
     # 最後の輪を閉じる
-    if t > T[5] + NODES[-1][2]:
+    if t > at(5, NODES[-1][2]):
         x0 = CX + R * math.cos(math.radians(NODES[-1][1])); y0 = CY + R * math.sin(math.radians(NODES[-1][1]))
         x1 = CX + R * math.cos(math.radians(NODES[0][1])); y1 = CY + R * math.sin(math.radians(NODES[0][1]))
-        pp = prog(t, T[5] + NODES[-1][2], 0.5)
+        pp = prog(t, at(5, NODES[-1][2]), 0.5)
         d.line([(x0, y0), (x1, y1)], fill=LINE + (int(90 * pp * (0.5 + guard)),), width=3)
     # 子ども
     pc = prog(t, a + 0.1, 0.5); glow = 0.5 + 0.5 * math.sin(t * 3) if guard > 0 else 0
     rc = 96 + 8 * glow * guard
     d.ellipse([CX - rc, CY - rc, CX + rc, CY + rc], fill=(60, 46, 26, int(255 * pc)), outline=GOLD + (int(255 * pc),), width=6)
     d.text((CX, CY), "子ども", font=F(GB, 44), fill=WHITE + (int(255 * pc),), anchor="mm")
-    pop(sub, t, T[5] + 7.0, (W / 2, 1240), "みんなで、育てる。", F(SK, 76), GOLD, out=T[6] + 0.1)
-    pop(sub, t, T[6] + 2.0, (W / 2, 1240), "群れが、守る。", F(SK, 76), GOLD)
-    pop(sub, t, T[6] + 0.4, (CX + 205, CY - R + 5), "← 弱っても", F(GB, 38), GREY)
+    pop(sub, t, at(5, 7.0), (W / 2, 1240), "みんなで、育てる。", F(SK, 76), GOLD, out=at(6, 0.1))
+    pop(sub, t, at(6, 2.0), (W / 2, 1240), "群れが、守る。", F(SK, 76), GOLD)
+    pop(sub, t, at(6, 0.4), (CX + 205, CY - R + 5), "← 弱っても", F(GB, 38), GREY)
     pop(sub, t, a + 0.1, (W / 2, 410), "サピエンスの子育て", F(SB, 64), WHITE)
     return sub, sa
 
 def s6_chart(lay, t):  # L7(後半)
-    a, b = T[6] + 3.6, T[7] - 0.3
+    a, b = at(6, 3.6), T[7] - 0.3
     if not (a <= t <= b): return
     sa = scene_alpha(t, a, b); sub = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(sub)
     pop(sub, t, a + 0.1, (W / 2, 450), "人口が、減りにくい。", F(SK, 86), GOLD)
@@ -243,7 +260,7 @@ def s6_chart(lay, t):  # L7(後半)
     d.line([(x0, y0), (x0, y1)], fill=DIM + (int(255 * pa),), width=3)
     d.text((x1, y1 + 40), "時間 →", font=F(GM, 32), fill=DIM + (int(255 * pa),), anchor="rm")
     d.text((x0 + 10, y0 - 34), "人口", font=F(GM, 32), fill=DIM + (int(255 * pa),), anchor="lm")
-    p = prog(t, a + 0.5, 2.6)
+    p = prog(t, a + 0.4, 2.0)
     N = 120
     def series(f):
         pts = []
@@ -258,7 +275,7 @@ def s6_chart(lay, t):  # L7(後半)
     if len(nea) > 1: d.line(nea, fill=GREY + (230,), width=7, joint="curve")
     if len(sap) > 1: d.line(sap, fill=GOLD + (255,), width=9, joint="curve")
     if p > 0.97:
-        la = prog(t, a + 3.1, 0.4)
+        la = prog(t, a + 2.4, 0.4)
         d.text((sap[-1][0] - 10, sap[-1][1] - 75), "サピエンス", font=F(GB, 36), fill=GOLD + (int(255 * la),), anchor="rm")
         d.text((nea[-1][0] - 10, nea[-1][1] + 44), "ネアンデルタール人", font=F(GB, 36), fill=GREY + (int(255 * la),), anchor="rm")
     d.text((x1, y1 + 90), "※考え方を示すイメージ図", font=F(GM, 26), fill=DIM + (int(255 * pa),), anchor="rm")
@@ -270,7 +287,7 @@ def s7_finale(lay, t):  # L8, L9
     sa = scene_alpha(t, a, b, fi=0.5); sub = Image.new("RGBA", (W, H))
     pop(sub, t, T[7], (W / 2, 720), "勝ったのではない。", F(SK, 104), WHITE, dur=0.6)
     pop(sub, t, T[8], (W / 2, 920), "減らなかっただけ、", F(SK, 112), GOLD, dur=0.6)
-    pop(sub, t, T[8] + 1.3, (W / 2, 1070), "かもしれない。", F(SB, 76), WHITE, dur=0.6)
+    pop(sub, t, at(8, 1.3), (W / 2, 1070), "かもしれない。", F(SB, 76), WHITE, dur=0.6)
     return sub, sa
 
 def s8_end(lay, t):  # L10 + 余韻
@@ -278,12 +295,12 @@ def s8_end(lay, t):  # L10 + 余韻
     if t < a: return
     sa = min(prog(t, a, 0.5), 1 - prog(t, TOTAL - 0.8, 0.8)); sub = Image.new("RGBA", (W, H))
     f = F(SK, 104); s = "強さの物語"
-    pop(sub, t, T[9] + 0.1, (W / 2, 720), "それは、", F(SB, 64), DIM)
-    pop(sub, t, T[9] + 0.7, (W / 2, 860), s, f, WHITE)
+    pop(sub, t, at(9, 0.1), (W / 2, 720), "それは、", F(SB, 64), DIM)
+    pop(sub, t, at(9, 0.7), (W / 2, 860), s, f, WHITE)
     wdt = ImageDraw.Draw(sub).textlength(s, font=f)
-    strike(sub, t, T[9] + 2.3, (W / 2 - wdt / 2 - 20, 868, W / 2 + wdt / 2 + 20), w=11)
-    pop(sub, t, T[9] + 2.6, (W / 2, 1020), "ではなく", F(SB, 60), DIM)
-    pop(sub, t, T[9] + 3.4, (W / 2, 1190), "続けやすさの物語", F(SK, 118), GOLD, dur=0.7)
+    strike(sub, t, at(9, 2.3), (W / 2 - wdt / 2 - 20, 868, W / 2 + wdt / 2 + 20), w=11)
+    pop(sub, t, at(9, 2.6), (W / 2, 1020), "ではなく", F(SB, 60), DIM)
+    pop(sub, t, at(9, 3.4), (W / 2, 1190), "続けやすさの物語", F(SK, 118), GOLD, dur=0.7)
     return sub, sa
 
 SCENES = [s2_why, s3_compare, s4_not_strength, s5_network, s6_chart, s7_finale, s8_end]
@@ -322,9 +339,9 @@ if __name__ == "__main__":
     n = int(TOTAL * FPS)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                          "-pix_fmt", "yuv420p", "video_only.mp4"], stdin=subprocess.PIPE)
+                          "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
     for i in range(n):
         p.stdin.write(frame(i / FPS).tobytes())
         if i % 150 == 0: print(f"{i}/{n}", flush=True)
     p.stdin.close(); p.wait()
-    json.dump({"T": T, "DUR": DUR, "TOTAL": TOTAL}, open("timing.json", "w"))
+    json.dump({"T": T, "DUR": DUR, "TOTAL": TOTAL}, open(OUT + ".timing.json", "w"))
