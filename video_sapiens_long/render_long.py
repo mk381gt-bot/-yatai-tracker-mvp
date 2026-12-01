@@ -121,7 +121,10 @@ def clip_layer(t, seq):
             # 下と左を暗くして文字を読みやすく
             sh = Image.new("RGBA", (W, H)); ar = np.zeros((H, W), np.uint8)
             yy = np.linspace(0, 1, H)[:, None]; xx = np.linspace(0, 1, W)[None, :]
-            m = np.clip((yy - 0.62) / 0.38, 0, 1) * 170 + np.clip((0.45 - xx) / 0.45, 0, 1) * 120
+            if k == "C":  # 人物が画面いっぱいなので、上に暗い帯を作って文字を置く
+                m = np.clip((yy - 0.62) / 0.38, 0, 1) * 170 + np.clip((0.20 - yy) / 0.20, 0, 1) * 200 + 0 * xx
+            else:
+                m = np.clip((yy - 0.62) / 0.38, 0, 1) * 170 + np.clip((0.45 - xx) / 0.45, 0, 1) * 120
             sh.putalpha(Image.fromarray(np.clip(m, 0, 200).astype(np.uint8)))
             im.alpha_composite(sh)
             return im, a, k
@@ -320,22 +323,30 @@ def sc_end(t):  # L21＋余韻
     pop(s, t, E(21) + 1.0, (W / 2, 880), "ホモ・サピエンス", F(SB, 44), DIM, dur=0.8)
     return s, min(prog(t, a, 0.5), 1 - prog(t, TOTAL - 1.0, 1.0))
 
+TITLE_OV = Image.open("title_overlay.png").convert("RGBA")
+TITLE_SH = Image.open("title_shadow.png").convert("RGBA")
 SCENES = [sc_reasons, sc_compare, sc_adapted, sc_notstrength, sc_network, sc_chart, sc_finale, sc_end]
 
 # ---------- 素材の上の言葉 ----------
 def on_clip(s, t, k):
     if k == "A":
-        pop(s, t, 0.8, (W / 2, 200), "ホモ・サピエンス", F(SK, 120), WHITE, out=4.0, dur=0.8)
-        pop(s, t, 1.6, (W / 2, 320), "なぜ、我々だけが生き残ったのか", F(SB, 50), GOLD, out=4.0, dur=0.8)
+        ta = min(prog(t, 0.6, 1.0), 1 - prog(t, 4.0, 0.6))  # Canvaでデザインしたタイトル
+        if ta > 0:
+            s.alpha_composite(mul_alpha(TITLE_SH.copy(), ta))
+            ti = TITLE_OV.copy(); dy = int(14 * (1 - prog(t, 0.6, 1.4)))
+            lay = Image.new("RGBA", (W, H)); lay.paste(ti, (0, dy)); s.alpha_composite(mul_alpha(lay, ta))
         pop(s, t, L(1, 0.2), (W / 2, 190), "なぜ、サピエンスだけが", F(SK, 88), WHITE, out=L(2) - 0.7)
         pop(s, t, L(1, 1.2), (W / 2, 310), "生き残ったのか。", F(SK, 88), GOLD, out=L(2) - 0.7)
     if k == "B":
-        pop(s, t, L(7, 0.2), (140, 330), "寒冷な氷期のヨーロッパ", F(SB, 52), WHITE, anchor="lm")
-        pop(s, t, L(7, 2.0), (140, 450), "何十万年も、生き延びた", F(SK, 72), GOLD, anchor="lm")
+        pop(s, t, L(7, 0.2), (140, 210), "寒冷な氷期のヨーロッパ", F(SB, 48), WHITE, anchor="lm")
+        pop(s, t, L(7, 2.0), (140, 310), "何十万年も、生き延びた", F(SK, 60), GOLD, anchor="lm")
     if k == "C":
-        for j, (w, x) in enumerate([("母親", 0.2), ("祖母", 1.7), ("血のつながらない仲間", 2.5)]):
-            pop(s, t, L(11, x), (140, 260 + j * 100), w, F(SK, 64), WHITE if j < 2 else GOLD, anchor="lm")
-        pop(s, t, L(11, 4.7), (140, 600), "みんなで、子どもを育てる", F(SB, 52), GOLD, anchor="lm")
+        f = F(SK, 56); out = L(11, 4.4)
+        words = [("母親", 0.2, WHITE), ("・", 1.5, DIM), ("祖母", 1.7, WHITE), ("・", 2.4, DIM), ("血のつながらない仲間", 2.5, GOLD)]
+        x = W / 2 - sum(tw(w, f) + 30 for w, _, _ in words) / 2
+        for w, at_, col in words:
+            pop(s, t, L(11, at_), (x, 78), w, f, col, out=out, anchor="lm"); x += tw(w, f) + 30
+        pop(s, t, L(11, 4.7), (W / 2, 78), "みんなで、子どもを育てる", F(SK, 60), GOLD)
     if k == "D":
         f = F(SB, 52)
         pop(s, t, L(20, 0.9), (140, 130), "個体として最強", f, WHITE, anchor="lm")
