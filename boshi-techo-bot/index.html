@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>母子手帳Q&amp;A 試作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, calm, trustworthy; few hues, lots of air
+   IDEA: the cover and inside pages of a maternal and child health handbook
+   PICTURE: the working Q&A conversation itself, opened like the handbook
+   COLOUR and TYPE: indigo cover band, white pages, coral accent; red and amber only for warnings; Zen Maru Gothic + Be Vietnam Pro
+   LAYOUT: cover band with title, then the chat as the main page, then how-it-works and the danger-sign list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12151f);--ink:light-dark(#1d2233,#e9ebf3);--mute:light-dark(#5b6275,#a3a9bb);
+--cover:light-dark(#24407a,#1a2c55);--cover-ink:#f4f6fc;--coral:light-dark(#d9534a,#ef7b72);
+--page:light-dark(#f5f7fb,#1a1e2b);--line:light-dark(#dde2ee,#2c3244);--me:light-dark(#24407a,#3b5aa0);
+--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fdecea,#3a1a19);--amb:light-dark(#8a5a00,#ffcf70);--ambbg:light-dark(#fff4dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro","Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zen Maru Gothic","Be Vietnam Pro",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{background:var(--cover);color:var(--cover-ink);padding-bottom:calc(clamp(40px,6vw,72px) + 28px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.6vw,46px)}
+.sub{margin:8px 0 0;opacity:.85;max-width:60ch}
+.lang{display:flex;border:1.5px solid #ffffff66;border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-size:15px;min-height:28px}
+.lang button[aria-pressed=true]{background:#fff;color:#24407a;font-weight:600}
+.lang button:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{margin-top:calc(-1*clamp(40px,6vw,72px))}
+.book{max-width:1040px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #0f1a3a22;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.note{font-size:13px;color:var(--mute);padding:12px 20px;border-bottom:1px solid var(--line);background:var(--page)}
+#log{min-height:360px;max-height:62vh;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:min(620px,92%);padding:12px 16px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--page);border:1px solid var(--line);border-bottom-left-radius:4px}
+.alert{align-self:stretch;border-radius:14px;padding:14px 16px;border:2px solid}
+.alert.em{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.alert.ca{background:var(--ambbg);border-color:var(--amb);color:var(--amb)}
+.alert b{display:block;font-size:18px;font-family:"Zen Maru Gothic",sans-serif}
+.alert p{margin:4px 0 0;color:var(--ink)}
+.meta{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chip{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:26px}
+.chip:hover{border-color:var(--coral)}
+form{display:flex;gap:8px;padding:14px 20px 18px;border-top:1px solid var(--line);align-items:end}
+textarea{flex:1;font:inherit;font-size:16px;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--bg);color:var(--ink);min-height:48px;max-height:160px}
+.btn{all:unset;cursor:pointer;min-width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:600;padding:0 14px}
+.send{background:var(--coral);color:#fff}
+.icon{border:1.5px solid var(--line);padding:0}
+.icon[data-on=true]{border-color:var(--coral);color:var(--coral)}
+.say{all:unset;cursor:pointer;font-size:13px;color:var(--cover);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+:root:not([data-theme=light]) .say{color:light-dark(var(--cover),#b9c8f0)}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,40px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font-weight:600}
+ol.flow li b{display:block}
+.signs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.signs li{padding:8px 12px;border-radius:10px;border-left:5px solid;background:var(--page);font-size:15px}
+.signs .em{border-color:var(--red)}.signs .ca{border-color:var(--amb)}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){#log{max-height:none;min-height:300px}form{padding:12px}.chips{padding:0 12px 12px}#log{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.msg,.alert{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1 data-t="title">母子手帳に、話しかけられたら</h1>
+      <p class="sub" data-t="sub">妊娠・出産・赤ちゃんのことを、母子手帳の内容をもとに答える試作品です。危ないサインがあれば、すぐ受診を案内します。</p>
+    </div>
+    <div class="lang" role="group" aria-label="言語 / Ngôn ngữ">
+      <button type="button" id="l-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="l-vi" aria-pressed="false">Tiếng Việt</button>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <section class="book" aria-label="Q&A">
+    <div class="note" data-t="note">試作品です。医療の診断はしません。内容は医療者の確認前のサンプルです。心配なときは、病院や保健師に相談してください。</div>
+    <div id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f">
+      <textarea id="q" rows="1" data-ph="ph" placeholder="質問を書いてください（例：足がむくみます）"></textarea>
+      <button type="button" class="btn icon" id="mic" hidden aria-label="音声入力">🎤︎</button>
+      <button type="submit" class="btn send" data-t="send">送る</button>
+    </form>
+  </section>
+</main>
+
+<section class="band">
+  <div class="wrap grid">
+    <div>
+      <h2 data-t="howT">危険サインは、AIより先にルールで判定</h2>
+      <ol class="flow">
+        <li><b data-t="h1b">① 決まったルールで危険サインを確認</b><span data-t="h1">出血・けいれん・破水などの言葉を、日本語とベトナム語のリストで照合します。AIの判断に頼らず、見逃しを減らすため安全側に判定します。</span></li>
+        <li><b data-t="h2b">② 手帳の範囲だけでAIが答える</b><span data-t="h2">母子手帳とWHOの考え方に沿った内容だけを使い、やさしい言葉で短く答えます。わからないことは「わからない」と言います。</span></li>
+        <li><b data-t="h3b">③ 受診や相談につなぐ</b><span data-t="h3">①か②で危険の可能性があれば、救急や病院への連絡を案内します。</span></li>
+      </ol>
+      <p class="small" data-t="aiOff" id="aiOff" hidden>この画面ではAIが使えないため、①と③だけが動いています。</p>
+    </div>
+    <div>
+      <h2 data-t="signT">ルールで確認しているサイン</h2>
+      <ul class="signs" id="signs"></ul>
+      <p class="small" data-t="signN">赤：すぐ受診（救急 119）　黄：今日中に病院や保健師に相談</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const T={
+ ja:{title:"母子手帳に、話しかけられたら",sub:"妊娠・出産・赤ちゃんのことを、母子手帳の内容をもとに答える試作品です。危ないサインがあれば、すぐ受診を案内します。",note:"試作品です。医療の診断はしません。内容は医療者の確認前のサンプルです。心配なときは、病院や保健師に相談してください。",ph:"質問を書いてください（例：足がむくみます）",send:"送る",howT:"危険サインは、AIより先にルールで判定",h1b:"① 決まったルールで危険サインを確認",h1:"出血・けいれん・破水などの言葉を、日本語とベトナム語のリストで照合します。AIの判断に頼らず、見逃しを減らすため安全側に判定します。",h2b:"② 手帳の範囲だけでAIが答える",h2:"母子手帳とWHOの考え方に沿った内容だけを使い、やさしい言葉で短く答えます。わからないことは「わからない」と言います。",h3b:"③ 受診や相談につなぐ",h3:"①か②で危険の可能性があれば、救急や病院への連絡を案内します。",aiOff:"この画面ではAIが使えないため、①と③だけが動いています。",signT:"ルールで確認しているサイン",signN:"赤：すぐ受診（救急 119）　黄：今日中に病院や保健師に相談",
+  hello:"こんにちは。妊娠中のこと、産後のこと、赤ちゃんのことを聞いてください。音声でも話しかけられます。",
+  emT:"すぐに受診してください",emP:"救急車は 119。かかりつけの産科・小児科にも電話してください。迷ったら #7119（救急相談）、子どもの夜間は #8000。",
+  caT:"今日中に相談してください",caP:"かかりつけの病院か保健師に、今日のうちに電話で相談してください。悪くなったら 119。",
+  found:"見つかったサイン：",thinking:"考えています…",say:"読み上げ",
+  noAI:"今はAIの回答が使えません。上の案内に当てはまらない場合も、心配なら病院や保健師に相談してください。",
+  err:"回答を作れませんでした。少し待ってからもう一度送ってください。",
+  chips:["足がむくみます","つわりで水も飲めません","赤ちゃんがおっぱいを飲まない","妊婦健診は何回行けばいい？","産後、涙が止まらない"]},
+ vi:{title:"Sổ tay Mẹ và Bé biết trả lời",sub:"Bản thử nghiệm trả lời câu hỏi về mang thai, sinh con và em bé dựa trên Sổ tay Sức khỏe Bà mẹ và Trẻ em. Nếu có dấu hiệu nguy hiểm, sẽ hướng dẫn đi khám ngay.",note:"Đây là bản thử nghiệm. Không chẩn đoán bệnh. Nội dung là mẫu, chưa được nhân viên y tế kiểm tra. Khi lo lắng, hãy hỏi bệnh viện hoặc nhân viên y tế.",ph:"Nhập câu hỏi (ví dụ: chân bị phù)",send:"Gửi",howT:"Dấu hiệu nguy hiểm được kiểm tra bằng quy tắc trước AI",h1b:"① Kiểm tra dấu hiệu nguy hiểm bằng quy tắc cố định",h1:"So sánh các từ như ra máu, co giật, vỡ ối với danh sách tiếng Nhật và tiếng Việt. Không dựa vào AI, và nghiêng về phía an toàn để tránh bỏ sót.",h2b:"② AI chỉ trả lời trong phạm vi Sổ tay",h2:"Chỉ dùng nội dung theo Sổ tay và khuyến nghị của WHO, trả lời ngắn và dễ hiểu. Nếu không biết thì nói không biết.",h3b:"③ Kết nối với khám bệnh",h3:"Nếu ① hoặc ② thấy có nguy cơ, hướng dẫn gọi cấp cứu hoặc liên hệ bệnh viện.",aiOff:"Trang này hiện không dùng được AI, nên chỉ ① và ③ hoạt động.",signT:"Các dấu hiệu được kiểm tra bằng quy tắc",signN:"Đỏ: đi khám ngay (cấp cứu tại Nhật 119)  Vàng: hỏi bệnh viện hoặc nhân viên y tế trong hôm nay",
+  hello:"Xin chào. Hãy hỏi về thời kỳ mang thai, sau sinh hoặc em bé. Bạn cũng có thể nói bằng giọng nói.",
+  emT:"Hãy đi khám ngay",emP:"Tại Nhật gọi xe cấp cứu 119 (tại Việt Nam: 115). Hãy gọi cả cho phòng khám sản hoặc nhi của bạn.",
+  caT:"Hãy hỏi ý kiến trong hôm nay",caP:"Hãy gọi điện cho bệnh viện hoặc nhân viên y tế trong hôm nay. Nếu nặng hơn, gọi 119.",
+  found:"Dấu hiệu phát hiện: ",thinking:"Đang suy nghĩ…",say:"Đọc to",
+  noAI:"Hiện chưa dùng được câu trả lời của AI. Nếu lo lắng, hãy hỏi bệnh viện hoặc nhân viên y tế.",
+  err:"Không tạo được câu trả lời. Hãy đợi một chút rồi gửi lại.",
+  chips:["Chân tôi bị phù","Ốm nghén, uống nước cũng nôn","Em bé không chịu bú","Cần khám thai bao nhiêu lần?","Sau sinh tôi hay khóc"]}
+};
+
+// Danger-sign rules. Matching is done on normalised text (width-folded, accents removed, lower case).
+// any: one of these must appear. with: if present, one of these must ALSO appear.
+const BABY=["赤ちゃん","新生児","乳児","子ども","em be","tre so sinh","con toi","be "];
+const RULES=[
+ {lv:"em",ja:"出血・大量の出血",vi:"Ra máu, băng huyết",any:["出血","血が出","血がで","ra mau","chay mau","bang huyet"]},
+ {lv:"em",ja:"けいれん・ひきつけ",vi:"Co giật",any:["けいれん","痙攣","ひきつけ","co giat"]},
+ {lv:"em",ja:"激しい頭痛、目のかすみ",vi:"Đau đầu dữ dội, mờ mắt",any:["激しい頭痛","ひどい頭痛","頭が割れ","目がかす","目のかすみ","見えにくい","目がチカチカ","dau dau du doi","dau dau nhieu","mo mat","nhin mo"]},
+ {lv:"em",ja:"激しい腹痛",vi:"Đau bụng dữ dội",any:["激しい腹痛","腹痛がひどい","お腹が激しく","お腹がすごく痛","お腹が強く痛","おなかがすごく痛","dau bung du doi","dau bung nhieu"]},
+ {lv:"em",ja:"破水（水のようなものが出る）",vi:"Vỡ ối, rỉ ối",any:["破水","水が流れ","水っぽいもの","vo oi","ri oi"]},
+ {lv:"em",ja:"胎動が少ない・感じない",vi:"Thai máy ít hoặc không máy",any:["胎動が少な","胎動がな","胎動を感じな","胎動を感じません","胎動がありません","胎動が減","赤ちゃんが動かな","thai it may","thai khong may","thai it cu dong","khong thay thai may"]},
+ {lv:"em",ja:"息苦しい・呼吸が速い",vi:"Khó thở, thở nhanh",any:["息苦し","呼吸が苦し","息ができ","呼吸が速","胸がへこ","kho tho","tho nhanh","rut lom"]},
+ {lv:"em",ja:"赤ちゃんが飲まない・ぐったり",vi:"Em bé bỏ bú, li bì",any:["飲まない","飲めない","飲みません","飲めません","吸わない","吸いません","ぐったり","bo bu","khong bu","chiu bu","li bi","lo mo"],with:BABY.concat(["母乳","ミルク","おっぱい","授乳","ぐったり","bu","li bi","lo mo"])},
+ {lv:"em",ja:"赤ちゃんの発熱",vi:"Em bé bị sốt",any:["熱","sot"],with:BABY},
+ {lv:"em",ja:"死にたい・自分や赤ちゃんを傷つけたい",vi:"Muốn chết, muốn làm hại mình hoặc con",any:["死にたい","消えたい","傷つけたい","muon chet","tu tu","lam hai"]},
+ {lv:"ca",ja:"発熱（38度以上）",vi:"Sốt",any:["熱","38度","sot"]},
+ {lv:"ca",ja:"顔や手のむくみ",vi:"Phù mặt, phù tay",any:["顔がむく","手がむく","顔のむくみ","手のむくみ","phu mat","phu tay","sung mat"]},
+ {lv:"ca",ja:"赤ちゃんの肌や目が黄色い",vi:"Em bé vàng da",any:["黄色","黄疸","vang da"]},
+ {lv:"ca",ja:"へその赤み・うみ",vi:"Rốn đỏ, rốn có mủ",any:["へそが赤","へその赤","へそから","へその膿","ron do","ron chay mu","ron co mu"]},
+ {lv:"ca",ja:"水分もとれない吐き気",vi:"Nôn nhiều, không ăn uống được",any:["水も飲めない","水も飲めません","水が飲めな","水分がとれな","水分も取れな","何も食べられ","non nhieu","khong an uong duoc","uong nuoc cung non"]},
+ {lv:"ca",ja:"気分の落ち込みが続く",vi:"Buồn bã kéo dài",any:["落ち込","涙が止まらな","涙が止まりません","眠れな","眠れません","buon ba","tram cam","hay khoc"]}
+];
+const norm=s=>s.normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase();
+const RN=RULES.map(r=>({...r,a:r.any.map(norm),w:r.with&&r.with.map(norm)}));
+function check(text){
+ const t=norm(text),hit=[];
+ for(const r of RN){if(r.a.some(k=>t.includes(k))&&(!r.w||r.w.some(k=>t.includes(k))))hit.push(r)}
+ const em=hit.filter(r=>r.lv==="em");
+ return em.length?{lv:"em",hit:em}:hit.length?{lv:"ca",hit}:{lv:"ok",hit:[]};
+}
+
+// Sample handbook content (needs review by midwives and doctors before any real use).
+const KB=`[妊娠中の危険サイン] 次があればすぐ受診：性器出血、激しい腹痛、破水、けいれん、強い頭痛や目のかすみ、顔や手のむくみ、胎動が減る・感じない、38度以上の発熱、息苦しさ。
+[妊婦健診] WHOは妊娠中に少なくとも8回の健診（接触）を勧めている。日本ではおおむね妊娠23週まで4週ごと、24〜35週は2週ごと、36週以降は毎週。異常がなくても受ける。
+[足のむくみ] 妊娠後期によくある。足を高くして横になる、長時間立ち続けない、塩分を控える。急に増えた、顔や手もむくむ、頭痛がある場合は妊娠高血圧症候群の可能性があり受診。
+[つわり] 少しずつ何回にも分けて食べる、水分をこまめにとる。水分もとれない、尿が少ない、体重が減る場合は受診（妊娠悪阻の可能性）。
+[栄養] 主食・主菜・副菜をそろえる。鉄と葉酸をとる（WHOは妊娠中の鉄・葉酸の補充を推奨）。お酒とたばこはやめる。
+[産後の危険サイン] すぐ受診：大量の出血、発熱、においの強いおりもの、強い頭痛、けいれん、片方の足の腫れと痛み、息苦しさ。気分の落ち込みが2週間以上続く、自分や赤ちゃんを傷つけたい気持ちがあるときはすぐ相談。
+[新生児の危険サイン] すぐ受診：飲まない、けいれん、呼吸が速い（1分に60回以上）、胸がへこむ呼吸、発熱（37.5度以上）や体が冷たい（35.5度未満）、ぐったりして動かない、生後24時間以内の黄疸や手足の裏まで黄色い、へその赤みやうみ。
+[母乳] WHOは生後6か月までは母乳だけを勧めている。欲しがるたびに、1日8回以上を目安に。出ない、痛いときは助産師に相談。
+[予防接種] 種類と時期は国によって違う。手帳の予定表を見て、病院や保健センターで確認する。`;
+
+let helloEl=null,lang="ja",hist=[],sample=null,tts=null,dict=null,busy=false;
+const $=id=>document.getElementById(id),log=$("log"),q=$("q");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ $("l-ja").setAttribute("aria-pressed",l==="ja");$("l-vi").setAttribute("aria-pressed",l==="vi");
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+ q.placeholder=T[l].ph;
+ $("chips").innerHTML=T[l].chips.map(c=>`<button type="button" class="chip">${esc(c)}</button>`).join("");
+ $("signs").innerHTML=RULES.map(r=>`<li class="${r.lv}">${esc(r[l])}</li>`).join("");
+ if(helloEl)helloEl.textContent=T[l].hello;
+}
+function add(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight;return d}
+function alertBox(res){
+ const L=T[lang],d=document.createElement("div");d.className="alert "+res.lv;d.setAttribute("role","alert");
+ const names=res.hit.map(r=>r[lang]).join("、");
+ d.innerHTML=`<b>${esc(res.lv==="em"?L.emT:L.caT)}</b><p>${esc(res.lv==="em"?L.emP:L.caP)}</p>`+(names?`<p class="small">${esc(L.found+names)}</p>`:"");
+ log.append(d);log.scrollTop=log.scrollHeight;
+}
+function speakBtn(el,text){
+ if(!tts)return;const m=document.createElement("div");m.className="meta";
+ const b=document.createElement("button");b.type="button";b.className="say";b.textContent="🔈︎ "+T[lang].say;
+ b.onclick=()=>tts.speak(text,{language:lang}).catch(()=>{});m.append(b);el.append(m);
+}
+
+async function ask(text){
+ text=text.trim();if(!text||busy)return;busy=true;q.value="";
+ add("me",text);
+ const rule=check(text);
+ if(rule.lv!=="ok")alertBox(rule);
+ if(!sample){add("bot",T[lang].noAI);busy=false;return}
+ const out=add("bot",T[lang].thinking);
+ const sys=`あなたは「母子健康手帳」の内容だけを使って、妊婦さん・お母さんの質問に答える案内役です。医師ではありません。
+規則:
+- 下の【手帳の内容】に書かれた範囲だけで答える。書かれていないことは推測せず「この手帳には書かれていません。病院や保健師に聞いてください」と言う。
+- 診断や薬の量は言わない。
+- 危険サインに当てはまる可能性があれば、level を "em"（すぐ受診）、今日中に相談がよければ "ca"、それ以外は "ok" にする。迷ったら重い方にする。
+- 答えは ${lang==="vi"?"ベトナム語（Tiếng Việt）":"やさしい日本語"} で、短い文で、120語（または200字）以内。専門用語は使わない。
+- 出力はJSONのみ: {"level":"em|ca|ok","answer":"..."}
+【手帳の内容】
+${KB}`;
+ const msgs=hist.slice(-6).concat([{role:"user",content:sys+"\n\n【質問】\n"+text}]);
+ try{
+  const r=await sample(msgs,{cache:false,modelTier:"default"});
+  let lv="ok",ans=r.text;
+  try{const j=JSON.parse(r.text.slice(r.text.indexOf("{"),r.text.lastIndexOf("}")+1));ans=String(j.answer||ans);lv=j.level}catch(e){}
+  out.textContent=ans;
+  if(rule.lv==="ok"&&(lv==="em"||lv==="ca"))alertBox({lv,hit:[]});
+  else if(rule.lv==="ca"&&lv==="em")alertBox({lv,hit:[]});
+  speakBtn(out,ans);
+  hist.push({role:"user",content:text},{role:"assistant",content:ans});
+ }catch(e){out.textContent=T[lang].err;if(e&&e.code==="not_granted"){sample=null;$("aiOff").hidden=false}}
+ busy=false;
+}
+
+$("l-ja").onclick=()=>setLang("ja");$("l-vi").onclick=()=>setLang("vi");
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)ask(b.textContent)});
+$("f").addEventListener("submit",e=>{e.preventDefault();ask(q.value)});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(q.value)}});
+$("mic").onclick=()=>{
+ if(!dict)return;const m=$("mic");
+ if(m.dataset.on==="true"){dict.stop().catch(()=>{});return}
+ dict.start().catch(e=>{if(e&&e.code==="not_granted")m.hidden=true});
+};
+
+helloEl=add("bot",T.ja.hello);setLang("ja");
+window.__check=check;
+
+if(window.claude&&claude.use){
+ claude.use("sample").then(s=>{sample=s;if(!s)$("aiOff").hidden=false});
+ claude.use("tts").then(t=>{tts=t});
+ claude.use("dictation").then(d=>{dict=d;if(!d)return;const m=$("mic");m.hidden=false;
+  d.onFinal(({text})=>{q.value=(q.value+" "+text).trim()});
+  d.onState(({state})=>{m.dataset.on=String(state==="listening")});
+ });
+}else{$("aiOff").hidden=false}
+}
+</script>
+</body>
+</html>
