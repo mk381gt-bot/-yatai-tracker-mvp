@@ -1,0 +1,78 @@
+# シリーズ共通設定：毎日どこか爆発する街（仮題）
+# ここは全話で共有する「固定仕様」。各話は episodes/epXX.yaml に書く。
+
+title: 毎日どこか爆発する街（仮題）
+
+video:
+  width: 1080          # 704x1280 にしたい場合はここを変える
+  height: 1920
+  fps: 30
+  crf: 18
+  preset: medium
+
+audio:
+  sample_rate: 48000
+  bitrate: 192k
+  limiter_ceiling_db: -1.0   # トゥルーピーク上限。AACエンコード後に -0.5dBTP 以内に収まるよう余裕を取る
+  dialog_duck_db: -7         # セリフ中にSFX/環境音を下げる量
+
+# YouTube Shorts セーフゾーン（1080x1920 基準 px）
+# 下部：タイトル/チャンネル名/説明文、右側：いいね・コメント等のアイコン列
+safe_zone:
+  top: 160
+  bottom: 520
+  left: 64
+  right: 190
+
+subtitle:
+  font: IPAGothic        # fc-list で見つかる日本語フォント名。Noto Sans CJK JP 等に変更可
+  dialog_size: 66
+  telop_size: 74
+  outline: 5
+  dialog_y_from_bottom: 600   # セリフ字幕のベースライン位置（下からpx）。safe_zone.bottom より上に置く
+
+# TTS（ElevenLabs）。voice_id は差し替え可。
+tts:
+  provider: elevenlabs
+  model_id: eleven_multilingual_v2
+  output_format: mp3_44100_128
+
+characters:
+  hero:
+    name: 主人公
+    first_episode: 1
+    color: "&H00FFFFFF"           # ASS色 (&HAABBGGRR) 白
+    voice_id: TIzvrr1yhCvw5PUHQVXE  # Akira（若い男性・落ち着き）
+    voice_settings: {stability: 0.55, similarity_boost: 0.8, style: 0.2}
+    visual: >-
+      Japanese man in his late 20s, slightly messy black hair, dark charcoal grey long coat,
+      black turtleneck, silver wristwatch on his left wrist, calm expressionless face
+    visual_ja: 20代後半の日本人男性、少し乱れた黒髪、ダークチャコールグレーのロングコート、黒のタートルネック、左腕に銀の腕時計
+  partner:
+    name: 相棒
+    first_episode: 2
+    color: "&H00E8E0FF"           # わずかに暖色
+    voice_id: GR4dBIFsYe57TxyrHKXz  # EIKO（日本人女性）
+    voice_settings: {stability: 0.45, similarity_boost: 0.8, style: 0.35}
+    visual: >-
+      Japanese woman in her late 20s to early 30s, shoulder-length black hair,
+      dark grey tailored jacket over a black inner top, sharp but confused expression
+    visual_ja: 20代後半〜30代前半の日本人女性、肩丈の黒髪、ダークグレーのテーラードジャケット＋黒インナー
+  agent:
+    name: 別エージェント
+    first_episode: 3
+    color: "&H00D0F4FF"           # わずかに黄
+    voice_id: j210dv0vWm7fCknyQpbA  # Hinata（若い男性・自信）
+    voice_settings: {stability: 0.35, similarity_boost: 0.8, style: 0.5}
+    # 第3話で確定（prompts/ep03_prompts.md の案A）。生成後に基準画像を assets/ep03/agent_ref.jpg に置く
+    visual: >-
+      Japanese man in his early 30s, short undercut black hair, light stubble,
+      faded olive-green field jacket over a grey hoodie, black cargo pants,
+      a thin scar on his left eyebrow, worn black tactical gloves
+    visual_ja: 30代前半の日本人男性、短めのツーブロック黒髪、無精髭、色褪せたオリーブのフィールドジャケット＋グレーのパーカー、黒カーゴパンツ、左眉に細い傷、黒のタクティカルグローブ
+
+# 全カット共通の画作り（画像生成プロンプトの末尾に付ける）
+style_suffix: >-
+  photorealistic, cinematic film still, vertical 9:16 composition, shot on 35mm,
+  dusk city lighting, shallow depth of field, realistic fire and thick black smoke
+  mixed with unnatural pale-blue electric sparks, high detail, no text, no watermark
