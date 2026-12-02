@@ -21,15 +21,50 @@ import yaml
 from .build_episode import AAC_OPTS, measure_loudness
 from .common import OUT, ROOT, decode_audio, has_audio_stream, log, probe_duration, run, write_wav
 from .mix import peak_limiter
-from .sfx import render_layers
+from .el_sfx import generate as el_generate
+from .sfx import fft_filter, render_layers
 
 SR = 48000
+
+
+def render_el(L: dict) -> np.ndarray:
+    """type: el（ElevenLabs生成音）を読み込み、フィルタ・速度・フェードを掛ける"""
+    x = decode_audio(el_generate(L["prompt"], L.get("length", 4), L.get("influence", 0.5)), SR)
+    if L.get("trim"):
+        x = x[: int(float(L["trim"]) * SR)]
+    if L.get("slow"):  # ピッチごと引き伸ばすスロー（スローモーション用）
+        f = float(L["slow"])
+        idx = np.arange(0, len(x) - 1, f)
+        i0 = idx.astype(int)
+        fr = (idx - i0)[:, None]
+        x = x[i0] * (1 - fr) + x[i0 + 1] * fr
+    if L.get("lowpass"):
+        x = fft_filter(x, hi=float(L["lowpass"]))
+    if L.get("highpass"):
+        x = fft_filter(x, lo=float(L["highpass"]))
+    n = len(x)
+    env = np.ones(n)
+    fi, fo = int(float(L.get("fade_in", 0.02)) * SR), int(float(L.get("fade_out", 0.3)) * SR)
+    if fi:
+        env[:min(fi, n)] = np.linspace(0, 1, min(fi, n))
+    if fo:
+        env[n - min(fo, n):] *= np.linspace(1, 0, min(fo, n))
+    if L.get("pan") is not None:
+        p = float(L["pan"])
+        x = x * np.array([1 - max(0, p), 1 + min(0, p)])
+    return x * env[:, None] * float(L.get("gain", 1.0))
 
 
 def render_overlay(layers: list[dict], total: float) -> np.ndarray:
     bus = np.zeros((int(total * SR), 2))
     for i, L in enumerate(layers):
         L = dict(L)
+        if L["type"] == "el":
+            seg = render_el(L)
+            j = int(float(L["at"]) * SR)
+            if j < len(bus):
+                bus[j:j + len(seg)] += seg[: len(bus) - j]
+            continue
         at = L.get("at")
         start = float(L.pop("start", (at - 0.05) if at is not None else 0.0))
         end = float(L.pop("end", min(total, (at or 0) + 5.0)))
@@ -89,9 +124,9 @@ def main() -> None:
     g = a.sfx_gain_db if a.sfx_gain_db is not None else float(cfg.get("sfx_gain_db", 0))
     sfx *= 10 ** (g / 20)
     # 追加SFXは元の音と比べて聴こえる大きさに揃える（元の平均RMS基準）
-    ref = np.sqrt((user ** 2).mean()) + 1e-9
-    sfx_rms = np.sqrt((sfx ** 2).mean()) + 1e-9
-    sfx *= min(4.0, ref / sfx_rms * 1.1)
+    ref = np.sqrt((user ** 2).mean())
+    if ref > 1e-4:  # ユーザー音声がある時だけ、それに比率を合わせる
+        sfx *= min(4.0, ref / (np.sqrt((sfx ** 2).mean()) + 1e-9) * 1.1)
 
     tp = float(cfg.get("true_peak_db", -1.0))
     write_wav(out / f"{eid}_sfx_only.wav", peak_limiter(sfx, tp - 0.5))
