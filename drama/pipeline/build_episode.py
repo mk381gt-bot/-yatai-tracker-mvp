@@ -26,6 +26,9 @@ from .sfx import render_layers
 from .tts import line_audio
 
 TAIL = 0.5
+# ffmpeg標準AACは既定設定(twoloop+TNS+PNS)だと過渡部で1サンプルのスパイクや大きなオーバーシュートを出す。
+# fast + TNS/PNS無効が最もピークが素直（実測: 既定 +3.6dB → +0.7dB）
+AAC_OPTS = ["-aac_coder", "fast", "-aac_tns", "0", "-aac_pns", "0"]
 
 
 def measure_loudness(path) -> dict:
@@ -133,18 +136,21 @@ def build(ep_ref, use_tts: bool = True) -> dict:
           f"fade=t=out:st={total - end_fade:.3f}:d={end_fade:.3f},format=yuv420p[v]")
     run(["ffmpeg", "-y", *inputs, "-i", str(wav), "-filter_complex", fc, "-map", "[v]", "-map", f"{len(clips)}:a",
          "-c:v", "libx264", "-preset", V.get("preset", "medium"), "-crf", str(V.get("crf", 18)),
-         "-r", str(fps), "-profile:v", "high", "-c:a", "aac", "-b:a", A.get("bitrate", "192k"),
+         "-r", str(fps), "-profile:v", "high", "-c:a", "aac", *AAC_OPTS, "-b:a", A.get("bitrate", "192k"),
          "-ar", str(sr), "-ac", "2", "-t", f"{total:.3f}", "-movflags", "+faststart", str(final)])
     # AAC化後のトゥルーピークを実測し、上限超えなら音量を下げて音声だけ再mux（映像は再エンコードしない）
     limit = float(A.get("final_true_peak_db", -0.5))
     loud = measure_loudness(final)
-    if loud["true_peak"] > limit:
-        g = limit - loud["true_peak"] - 0.3
-        log(f"  AAC後トゥルーピーク {loud['true_peak']} dBTP → {g:.1f} dB 下げて再mux")
-        write_wav(wav, mix * 10 ** (g / 20), sr)
+    gain = 0.0
+    for _ in range(3):
+        if loud["true_peak"] <= limit:
+            break
+        gain += limit - loud["true_peak"] - 0.2
+        log(f"  AAC後トゥルーピーク {loud['true_peak']} dBTP → 合計 {gain:.1f} dB 下げて音声のみ再mux")
+        write_wav(wav, mix * 10 ** (gain / 20), sr)
         tmp = final.with_suffix(".tmp.mp4")
         run(["ffmpeg", "-y", "-i", str(final), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-             "-c:a", "aac", "-b:a", A.get("bitrate", "192k"), "-ar", str(sr), "-ac", "2",
+             "-c:a", "aac", *AAC_OPTS, "-b:a", A.get("bitrate", "192k"), "-ar", str(sr), "-ac", "2",
              "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp)])
         tmp.replace(final)
         loud = measure_loudness(final)

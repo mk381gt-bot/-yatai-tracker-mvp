@@ -13,7 +13,7 @@ video:
 audio:
   sample_rate: 48000
   bitrate: 192k
-  limiter_ceiling_db: -1.0   # トゥルーピーク上限。AACエンコード後に -0.5dBTP 以内に収まるよう余裕を取る
+  limiter_ceiling_db: -1.5   # WAV段階のトゥルーピーク上限（AAC化で約+0.7dB上がる分の余裕）
   dialog_duck_db: -7         # セリフ中にSFX/環境音を下げる量
   final_true_peak_db: -0.5   # AAC化後に実測し、超えていたら音声だけ下げて再mux
 
@@ -35,7 +35,7 @@ subtitle:
 # TTS（ElevenLabs）。voice_id は差し替え可。
 tts:
   provider: elevenlabs
-  model_id: eleven_multilingual_v2
+  model_id: eleven_v4          # 音声は必ず v4（他モデルへの自動切替はしない）
   output_format: mp3_44100_128
 
 characters:

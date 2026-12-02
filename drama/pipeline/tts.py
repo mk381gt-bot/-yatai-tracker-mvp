@@ -3,7 +3,8 @@
 優先順位:
   1. line.audio にファイル指定があればそれ（収録音声の差し替え）
   2. ElevenLabs TTS（series.yaml の characters.<id>.voice_id）。cache/tts にキャッシュ
-  3. どちらも無理なら None（字幕のみで続行）
+  ※ TTSは必ず eleven_v4。設定が違う・生成に失敗した場合は字幕だけで続行せずエラーで止める
+     （音声なしで組みたい時だけ --no-tts を明示）
 
 CLI（単体テスト用）:
     python -m pipeline.tts hero "どうなってる？ 何があった？" -o out/test.mp3
@@ -24,6 +25,7 @@ from .common import CACHE, decode_audio, load_series, log, resolve
 from .sfx import fft_filter
 
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format={fmt}"
+REQUIRED_MODEL = "eleven_v4"  # 運用ルール：セリフ音声は必ず ElevenLabs v4
 
 
 def elevenlabs_tts(text: str, voice_id: str, model_id: str, voice_settings: dict, fmt: str) -> Path:
@@ -62,12 +64,18 @@ def line_audio(line: dict, series: dict, sr: int = 48000, use_tts: bool = True) 
         voice = ch.get("voice_id")
         if voice:
             cfg = series.get("tts", {})
+            model = cfg.get("model_id")
+            if model != REQUIRED_MODEL:
+                raise SystemExit(f"TTSモデルは {REQUIRED_MODEL} 固定です（series.yaml の tts.model_id = {model}）")
             try:
-                mp3 = elevenlabs_tts(line.get("tts_text", line["text"]), voice, cfg.get("model_id", "eleven_multilingual_v2"),
+                mp3 = elevenlabs_tts(line.get("tts_text", line["text"]), voice, model,
                                      ch.get("voice_settings", {}), cfg.get("output_format", "mp3_44100_128"))
-                audio = decode_audio(mp3, sr)
+            except urllib.error.HTTPError as e:
+                raise SystemExit(f"v4でのTTS生成に失敗: {line['text']} / {e.code} {e.read()[:300]!r}")
             except (urllib.error.URLError, OSError) as e:
-                log(f"  TTS失敗（字幕のみで続行）: {line['text']} / {e}")
+                raise SystemExit(f"v4でのTTS生成に失敗: {line['text']} / {e}")
+            log(f"  セリフ音声 ({model}): {line['speaker']}「{line['text']}」")
+            audio = decode_audio(mp3, sr)
     if audio is None or len(audio) == 0:
         return None
     # 先頭・末尾の無音を詰める

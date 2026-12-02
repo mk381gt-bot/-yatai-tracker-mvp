@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .common import decode_audio, has_audio_stream, load_series, log, probe_duration, run, write_wav
+from .build_episode import AAC_OPTS
 from .detect_blast import detect_blast
 from .mix import master
 from .sfx import render_layers
@@ -49,7 +50,7 @@ def main() -> None:
     wav = out.with_suffix(".wav")
     write_wav(wav, mix, sr)
     run(["ffmpeg", "-y", "-i", str(a.video), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", cfg.get("bitrate", "192k"), "-ar", str(sr), "-shortest",
+         "-c:a", "aac", *AAC_OPTS, "-b:a", cfg.get("bitrate", "192k"), "-ar", str(sr), "-shortest",
          "-movflags", "+faststart", str(out)])
     wav.unlink()
     log(f"完成: {out}")

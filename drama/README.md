@@ -11,7 +11,7 @@ python -m pipeline.build_episode 3        # 第3話を組み立て → out/ep03/
 - Python 3.10+ / `numpy` `pyyaml` `pillow`（`pip install numpy pyyaml pillow`）
 - `ffmpeg`（libass / libx264 / aac 付き）
 - 日本語フォント（既定は IPAGothic。`series.yaml` の `subtitle.font` で変更）
-- ElevenLabs（セリフTTS）：`ELEVENLABS_API_KEY` 環境変数。無ければ字幕のみで続行（`--no-tts` でも可）
+- ElevenLabs（セリフTTS）：`ELEVENLABS_API_KEY` 環境変数。**モデルは必ず `eleven_v4`**（設定が違う・生成失敗時はエラーで停止。音声なしで組む時だけ `--no-tts`）
 
 ## フォルダ構成
 ```
@@ -50,7 +50,7 @@ out/                   出力（Git管理外）
 | `detect_blast.py` | フレーム平均輝度＋明部輝度の上昇量から炸裂フレームを自動特定 |
 | `sfx.py` | numpyだけで作る効果音シンセ。爆破は仕様の4レイヤー（前兆スパーク2.2–9kHz＋吸い込み／130→30Hzサブドロップ＋爆風＋パン付きクラックル／0.14・0.31・0.58・0.95sマルチタップLPディレイ／LFO炎＋SFドローン）。他に hologram, siren, car_door, car_interior, metal_screech, impact(ガラス), rumble, debris, fire_bed, drone |
 | `auto_sfx.py` | **汎用版**：任意の爆発動画に自動爆破SFXを付ける（`python -m pipeline.auto_sfx in.mp4 --space underpass`） |
-| `tts.py` | キャラ別セリフ音声。`audio:` 指定の収録音声 ＞ ElevenLabs TTS（キャッシュあり）＞ 無音。`fx: radio` で通信機越しの声 |
+| `tts.py` | キャラ別セリフ音声。`audio:` 指定の収録音声 ＞ ElevenLabs v4 TTS（キャッシュあり）。`fx: radio` で通信機越しの声 |
 | `subtitles.py` | Shortsセーフゾーン対応ASS（下部UIと右アイコン列を回避）＋話数テロップ、アップロード用SRT |
 | `mix.py` | セリフ中のSFXダッキング、ゆるいコンプ、音量合わせ、4倍オーバーサンプリングのトゥルーピークリミッター |
 | `new_episode.py` | 第N話の雛形＋前話の反応メモを作成 |
