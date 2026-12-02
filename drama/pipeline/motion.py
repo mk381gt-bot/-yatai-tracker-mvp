@@ -142,10 +142,14 @@ def render_still(still: Path | None, out: Path, duration: float, motion: dict, W
         raise RuntimeError(f"motion render failed: {out}")
 
 
-def conform_video(video: Path, out: Path, duration: float, W: int, H: int, fps: int) -> None:
-    """AI動画クリップを規格に揃える（9:16カバー/fps/尺。短ければ最終フレームを延長）"""
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={fps},"
+def conform_video(video: Path, out: Path, duration: float, W: int, H: int, fps: int,
+                  start: float = 0.0, speed: float = 1.0) -> None:
+    """AI動画クリップを規格に揃える（9:16カバー/fps/尺。短ければ最終フレームを延長）
+    start: 素材の何秒目から使うか、speed: 再生速度（0.6 = 0.6倍のスロー。フレームブレンドで補間）"""
+    pre = f"trim=start={start},setpts=(PTS-STARTPTS)/{speed},"
+    rate = f"minterpolate=fps={fps}:mi_mode=blend," if speed != 1.0 else f"fps={fps},"
+    vf = (f"{pre}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,{rate}"
           f"tpad=stop_mode=clone:stop_duration={duration},trim=duration={duration},setpts=PTS-STARTPTS")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-map", "0:v:0", "-an", "-vf", vf,
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(out)],
-                   check=True)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-map", "0:v:0", "-an",
+                    "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p",
+                    str(out)], check=True)

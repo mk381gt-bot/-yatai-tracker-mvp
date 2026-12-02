@@ -76,7 +76,8 @@ def build(ep_ref, use_tts: bool = True, clean: bool = False) -> dict:
         src_still = resolve(cut.get("still"))
         if src_video and src_video.exists():
             log(f"{eid}/{cut['id']}: AI動画を規格化 {src_video.name}")
-            conform_video(src_video, clip, dur, W, H, fps)
+            conform_video(src_video, clip, dur, W, H, fps,
+                          float(cut.get("in", 0.0)), float(cut.get("speed", 1.0)))
             source = str(src_video.name)
         else:
             log(f"{eid}/{cut['id']}: 静止画からモーション生成 ({(cut.get('motion') or {}).get('preset', 'push_in')})")
