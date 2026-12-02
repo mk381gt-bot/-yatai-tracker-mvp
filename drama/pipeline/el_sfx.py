@@ -17,9 +17,9 @@ from .common import CACHE
 API = "https://api.elevenlabs.io/v1/sound-generation"
 
 
-def generate(text: str, duration: float, influence: float = 0.5) -> Path:
+def generate(text: str, duration: float, influence: float = 0.5, variant: int = 0) -> Path:
     duration = max(0.5, min(22.0, float(duration)))
-    key = hashlib.sha1(json.dumps([text, duration, influence]).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([text, duration, influence] + ([variant] if variant else [])).encode()).hexdigest()[:16]
     out = CACHE / "sfx" / f"{key}.mp3"
     if out.exists() and out.stat().st_size > 0:
         return out

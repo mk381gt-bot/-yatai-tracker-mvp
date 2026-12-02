@@ -29,7 +29,7 @@ SR = 48000
 
 def render_el(L: dict) -> np.ndarray:
     """type: el（ElevenLabs生成音）を読み込み、フィルタ・速度・フェードを掛ける"""
-    x = decode_audio(el_generate(L["prompt"], L.get("length", 4), L.get("influence", 0.5)), SR)
+    x = decode_audio(el_generate(L["prompt"], L.get("length", 4), L.get("influence", 0.5), int(L.get("variant", 0))), SR)
     if L.get("trim"):
         x = x[: int(float(L["trim"]) * SR)]
     if L.get("slow"):  # ピッチごと引き伸ばすスロー（スローモーション用）
