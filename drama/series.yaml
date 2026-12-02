@@ -15,6 +15,7 @@ audio:
   bitrate: 192k
   limiter_ceiling_db: -1.0   # トゥルーピーク上限。AACエンコード後に -0.5dBTP 以内に収まるよう余裕を取る
   dialog_duck_db: -7         # セリフ中にSFX/環境音を下げる量
+  final_true_peak_db: -0.5   # AAC化後に実測し、超えていたら音声だけ下げて再mux
 
 # YouTube Shorts セーフゾーン（1080x1920 基準 px）
 # 下部：タイトル/チャンネル名/説明文、右側：いいね・コメント等のアイコン列

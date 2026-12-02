@@ -27,7 +27,7 @@ def luma_curve(video: Path) -> tuple[np.ndarray, np.ndarray, float]:
     num, _, den = fps_out.partition("/")
     fps = float(num) / float(den or 1)
     raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"scale={AW}:{AH},format=gray",
+        ["ffmpeg", "-v", "error", "-i", str(video), "-map", "0:v:0", "-vf", f"scale={AW}:{AH},format=gray",
          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, AH * AW).astype(np.float32) / 255.0
     mean = frames.mean(axis=1)

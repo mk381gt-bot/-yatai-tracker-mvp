@@ -25,7 +25,19 @@ from .motion import conform_video, render_still
 from .sfx import render_layers
 from .tts import line_audio
 
-TAIL = 0.5  # カット境界をまたいで残響を残す秒数
+TAIL = 0.5
+
+
+def measure_loudness(path) -> dict:
+    """ffmpeg ebur128 で統合ラウドネスとトゥルーピークを実測"""
+    import re
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0",
+                        "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    tail = r.stderr[r.stderr.rfind("Summary:"):]
+    i = re.search(r"I:\s+(-?[\d.]+) LUFS", tail)
+    p = re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail)
+    return {"integrated": float(i.group(1)) if i else None, "true_peak": float(p.group(1)) if p else -99.0}  # カット境界をまたいで残響を残す秒数
 
 
 def build(ep_ref, use_tts: bool = True) -> dict:
@@ -123,10 +135,23 @@ def build(ep_ref, use_tts: bool = True) -> dict:
          "-c:v", "libx264", "-preset", V.get("preset", "medium"), "-crf", str(V.get("crf", 18)),
          "-r", str(fps), "-profile:v", "high", "-c:a", "aac", "-b:a", A.get("bitrate", "192k"),
          "-ar", str(sr), "-ac", "2", "-t", f"{total:.3f}", "-movflags", "+faststart", str(final)])
+    # AAC化後のトゥルーピークを実測し、上限超えなら音量を下げて音声だけ再mux（映像は再エンコードしない）
+    limit = float(A.get("final_true_peak_db", -0.5))
+    loud = measure_loudness(final)
+    if loud["true_peak"] > limit:
+        g = limit - loud["true_peak"] - 0.3
+        log(f"  AAC後トゥルーピーク {loud['true_peak']} dBTP → {g:.1f} dB 下げて再mux")
+        write_wav(wav, mix * 10 ** (g / 20), sr)
+        tmp = final.with_suffix(".tmp.mp4")
+        run(["ffmpeg", "-y", "-i", str(final), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+             "-c:a", "aac", "-b:a", A.get("bitrate", "192k"), "-ar", str(sr), "-ac", "2",
+             "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp)])
+        tmp.replace(final)
+        loud = measure_loudness(final)
     report.update({"final": str(final.relative_to(OUT.parent)), "duration": total,
-                   "peak_dbfs": round(20 * np.log10(np.abs(mix).max() + 1e-12), 2)})
+                   "loudness_lufs": loud["integrated"], "true_peak_dbtp": loud["true_peak"]})
     (OUT / eid / f"{eid}_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    log(f"完成: {final}  (peak {report['peak_dbfs']} dBFS)")
+    log(f"完成: {final}  ({loud['integrated']} LUFS / true peak {loud['true_peak']} dBTP)")
     return report
 
 

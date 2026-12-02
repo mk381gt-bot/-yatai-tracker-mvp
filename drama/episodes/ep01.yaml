@@ -6,33 +6,33 @@ end_fade: 0.8          # ラストの暗転（秒）
 cuts:
   - id: cut1
     duration: 10
-    # 元ファイル: watermarked_img_3544153900947123291.jpg（街中の自販機爆発）
-    still: assets/ep01/cut1.jpg
-    video: assets/ep01/cut1.mp4        # AI動画化したものがあれば優先して使う
-    motion: {preset: push_in, zoom: 1.10, blast_at: 1.9, shake: 1.0, flash: 1.0}
+    # 高架下の変圧器爆発・群衆が逃げる（0秒から炎と青い火花、4.5秒で大爆発）
+    video: assets/ep01/cut1.mp4
+    motion: {preset: push_in, zoom: 1.10, blast_at: 4.5, shake: 1.0, flash: 1.0}
     sfx:
-      - {type: blast, at: auto, space: street}
+      - {type: fire_bed, gain: 0.5}                  # 冒頭から燃えている炎
+      - {type: blast, at: auto, space: underpass}    # 輝度解析で大爆発を検出（約4.5秒）
     lines: []
 
   - id: cut2
     duration: 10
-    # 元ファイル: watermarked_img_17509938760558950004.jpg（煙の前に立つ主人公・基準画像）
-    still: assets/ep01/cut2.jpg
+    # 車のドア前でホログラムを見る主人公、5.6秒で背後が再び爆発
     video: assets/ep01/cut2.mp4
-    motion: {preset: push_in, zoom: 1.12}
+    motion: {preset: push_in, zoom: 1.08, blast_at: 5.6, shake: 0.8, flash: 0.8}
     sfx:
-      - {type: fire_bed, gain: 0.8, fade: out, muffle: true}   # 環境音が遠のく
-      - {type: drone, gain: 0.9, fade: in}                       # 低い不穏な音
+      - {type: hologram, at: 0.3}
+      - {type: fire_bed, gain: 0.5, distant: true}
+      - {type: blast, at: auto, space: street, size: 0.8, gain: 0.85}
     lines: []
 
   - id: cut3
     duration: 10
-    # 元ファイル: watermarked_img_1931339180303709967.jpg（腕の謎デバイスで通信）
-    still: assets/ep01/cut3.jpg
+    # ホログラム → 驚いた顔のアップ → 車のドアへ
     video: assets/ep01/cut3.mp4
     motion: {preset: push_in, zoom: 1.15, glow: blue}
     sfx:
-      - {type: hologram, at: 1.0}
-      - {type: drone, gain: 0.6}
+      - {type: hologram, at: 0.3}
+      - {type: fire_bed, gain: 0.6, fade: out, muffle: true}   # 環境音が遠のく
+      - {type: drone, gain: 0.8, fade: in}                       # 低い不穏な音
     lines:
-      - {speaker: hero, text: どうなってる？ 何があった？, at: 4.5}
+      - {speaker: hero, text: どうなってる？ 何があった？, at: 4.8}

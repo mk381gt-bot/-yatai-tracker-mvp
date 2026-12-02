@@ -146,6 +146,6 @@ def conform_video(video: Path, out: Path, duration: float, W: int, H: int, fps: 
     """AI動画クリップを規格に揃える（9:16カバー/fps/尺。短ければ最終フレームを延長）"""
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={fps},"
           f"tpad=stop_mode=clone:stop_duration={duration},trim=duration={duration},setpts=PTS-STARTPTS")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-an", "-vf", vf,
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-map", "0:v:0", "-an", "-vf", vf,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(out)],
                    check=True)
