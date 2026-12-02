@@ -43,7 +43,18 @@ def measure_loudness(path) -> dict:
     return {"integrated": float(i.group(1)) if i else None, "true_peak": float(p.group(1)) if p else -99.0}  # カット境界をまたいで残響を残す秒数
 
 
-def build(ep_ref, use_tts: bool = True) -> dict:
+def export_clean(clips, out, total, end_fade, V, fps) -> None:
+    """テロップ・字幕なし／音声トラックなしの映像のみ（外部で音付けする用）。暗転は残す"""
+    inputs = sum((["-i", str(c)] for c in clips), [])
+    vchain = "".join(f"[{i}:v]" for i in range(len(clips)))
+    fc = (f"{vchain}concat=n={len(clips)}:v=1:a=0,"
+          f"fade=t=out:st={total - end_fade:.3f}:d={end_fade:.3f},format=yuv420p[v]")
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", "-an",
+         "-c:v", "libx264", "-preset", V.get("preset", "medium"), "-crf", str(V.get("crf", 18)),
+         "-r", str(fps), "-profile:v", "high", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)])
+
+
+def build(ep_ref, use_tts: bool = True, clean: bool = False) -> dict:
     series = load_series()
     ep = load_episode(ep_ref)
     V, A = series["video"], series["audio"]
@@ -83,6 +94,16 @@ def build(ep_ref, use_tts: bool = True) -> dict:
             log(f"  炸裂フレーム: {blast_t:.2f}s (frame {det['frame']}, confidence {det['confidence']})")
 
         # SFX（境界をまたいでTAIL秒伸ばし、フェードで次カットへ渡す）
+        if clean:  # 音を作らず、タイミング情報だけ記録
+            for line in cut.get("lines") or []:
+                st = t0 + float(line.get("at", 0))
+                events.append({"start": st, "end": st + max(1.2, len(line["text"]) * 0.16),
+                               "text": line["text"], "speaker": line["speaker"]})
+            report["cuts"].append({"id": cut["id"], "start": t0, "duration": dur, "source": source, "blast": det,
+                                   "blast_time_in_episode": (t0 + det["time"]) if det else None,
+                                   "lines": [e for e in events if t0 <= e["start"] < t0 + dur]})
+            t0 += dur
+            continue
         cut_sfx = render_layers(cut.get("sfx"), dur + TAIL, blast_t, seed=int(ep["number"]) * 10 + ci)
         fo = np.ones(len(cut_sfx))
         a, b = int((dur - 0.1) * sr), len(cut_sfx)
@@ -115,8 +136,17 @@ def build(ep_ref, use_tts: bool = True) -> dict:
                                "blast": det, "lines": [e for e in events if t0 <= e["start"] < t0 + dur]})
         t0 += dur
 
-    # 字幕
     end_fade = float(ep.get("end_fade", 0.8))
+    if clean:
+        out = OUT / eid / f"{eid}_clean.mp4"
+        export_clean(clips, out, total, end_fade, V, fps)
+        report.update({"clean": str(out.relative_to(OUT.parent)), "duration": total})
+        (OUT / eid / f"{eid}_clean_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
+                                                           encoding="utf-8")
+        log(f"完成（テロップ無し・無音）: {out}")
+        return report
+
+    # 字幕
     telop_span = tuple(ep.get("telop_span", (0.2, 4.0)))
     ass = subtitles.write(OUT / eid / f"{eid}.ass",
                           subtitles.build_ass(events, series, W, H, ep.get("telop"), telop_span))
@@ -165,9 +195,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("episodes", nargs="+", help="話数 (例: 3) または yaml パス")
     ap.add_argument("--no-tts", action="store_true", help="TTSを呼ばない（収録音声 or 字幕のみ）")
+    ap.add_argument("--clean", action="store_true", help="テロップ・字幕なし／無音の映像だけ書き出す（外部で音付け用）")
     a = ap.parse_args()
     for e in a.episodes:
-        build(e, use_tts=not a.no_tts)
+        build(e, use_tts=not a.no_tts, clean=a.clean)
 
 
 if __name__ == "__main__":
