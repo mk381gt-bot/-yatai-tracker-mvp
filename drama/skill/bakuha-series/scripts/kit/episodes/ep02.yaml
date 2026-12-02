@@ -1,0 +1,38 @@
+# 第2話：相棒初登場（交差点の連鎖爆発 → 車の横の相棒 → 二度目の爆発）
+number: 2
+title: （未定）
+telop: 【第2話】
+end_fade: 0.8
+cuts:
+  - id: cut1a          # 交差点・引き。0.8秒で閃光（掴み）
+    duration: 4
+    video: assets/ep02/cut1a.mp4      # 51d5e4cd
+    sfx:
+      - {type: blast, at: auto, space: street}
+    lines: []
+
+  - id: cut1b          # 同じ交差点、カメラが突っ込み群衆が迫る
+    duration: 6
+    video: assets/ep02/cut1b.mp4      # 5276bcc1
+    in: 4.0
+    sfx:
+      - {type: fire_bed, gain: 0.9}
+      - {type: debris, at: 0.5}
+    lines: []
+
+  - id: cut2           # 相棒（女）初登場。背後で爆発 → 驚き → 煙を見る
+    duration: 10
+    video: assets/ep02/cut2.mp4       # 4fd224e3
+    sfx:
+      - {type: blast, at: auto, space: street, size: 0.8, gain: 0.8}
+    lines: []
+
+  - id: cut3           # 後ろ姿から、横のビルが爆発し身構える（0.6倍スロー）
+    duration: 10
+    video: assets/ep02/cut3.mp4       # e5a63c33
+    in: 4.0
+    speed: 0.6
+    sfx:
+      - {type: blast, at: auto, space: street, size: 1.2}
+    lines:
+      - {speaker: partner, text: なんなの？, at: 7.5}

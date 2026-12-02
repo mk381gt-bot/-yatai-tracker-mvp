@@ -1,0 +1,17 @@
+# 第2話 車の音の候補（試聴→ A1/A2/B2/C2 を採用）
+episode: 2
+length: 3
+influence: 0.75
+slots:
+  A:
+    - "car crash, two cars collide at high speed, loud metal crunch and glass shatter"
+    - "car crash, a car slams into a parked car, heavy metal impact, shattering windows"
+    - "car accident, violent metal crunch and crumple, glass breaking, close"
+  B:
+    - "car rolling over and over on the road, metal crunching, glass breaking"
+    - "car flips and lands on its roof, loud metal crash and scraping on asphalt"
+    - "car rollover accident, repeated heavy metal impacts, scraping, glass"
+  C:
+    - "rocks falling onto a car roof, metal dents and thuds, car alarm starts"
+    - "debris hitting a car, heavy metal thuds and windshield cracking"
+    - "large concrete rubble crushing a car hood, metal crunch"

@@ -1,0 +1,44 @@
+# 第N話テンプレート（python -m pipeline.new_episode で複製される）
+# ルール：①0秒〜数秒で必ず何かが爆発 ②1話ごとに登場人物が1人増える ③ラストは短い一言で暗転
+number: __N__
+title: __TITLE__
+telop: 【第__N__話】
+end_fade: 0.8
+# 反映したコメント・維持率メモ（feedback/epXX.md へのリンク）
+feedback: feedback/ep__NN__.md
+cuts:
+  - id: cut1               # 0〜10秒：爆発（青白い電撃スパーク必須）
+    duration: 10
+    still: assets/ep__NN__/cut1.jpg
+    video: assets/ep__NN__/cut1.mp4
+    motion: {preset: push_in, zoom: 1.08, blast_at: 1.9, shake: 1.0, flash: 1.0}
+    sfx:
+      - {type: blast, at: auto, space: street}   # street / underpass / elevated
+    lines: []
+
+  - id: cut2               # 10〜20秒：新キャラ or 既存キャラの反応
+    duration: 10
+    still: assets/ep__NN__/cut2.jpg
+    video: assets/ep__NN__/cut2.mp4
+    motion: {preset: push_in, zoom: 1.10}
+    sfx:
+      - {type: fire_bed, gain: 0.6, distant: true}
+      - {type: drone, gain: 0.6, fade: in}
+    lines: []
+
+  - id: cut3               # 20〜30秒：短い一言の「引き」→暗転
+    duration: 10
+    still: assets/ep__NN__/cut3.jpg
+    video: assets/ep__NN__/cut3.mp4
+    motion: {preset: push_in, zoom: 1.12}
+    sfx:
+      - {type: drone, gain: 0.8, fade: in}
+    lines:
+      - {speaker: hero, text: （引きのセリフ）, at: 5.0}
+
+# --- 使えるSFX type ---
+# blast(at, space, size) / fire_bed(distant, muffle, fade) / drone / hologram(at) / siren(distant)
+# car_door(at, close) / car_interior / metal_screech(at, length) / impact(at, glass) / rumble / debris(at)
+# 共通: gain, fade: in|out, muffle: true, offset
+# --- lines ---
+# {speaker: hero|partner|agent|<新キャラID>, text, at, audio: 収録音声パス(任意), fx: radio(任意), duration(任意)}

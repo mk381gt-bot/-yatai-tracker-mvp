@@ -1,0 +1,19 @@
+# 第1話：ユーザー音声に重ねる「厚み出し」SFX（時刻はエピソード全体の秒）
+# python -m pipeline.layer_sfx 1 <音付け済み動画 or 音声>
+episode: 1
+sfx_gain_db: 0          # 追加SFX全体の音量（ユーザー音声との比率）
+target_lufs: -14
+true_peak_db: -1.0
+layers:
+  # --- カット1（0〜10s）：冒頭から燃えている＋4.5秒で大爆発 ---
+  - {type: impact, at: 0.0, glass: false, gain: 0.4}           # 0秒目の掴み（低いドンッ）
+  - {type: fire_bed, start: 0.0, end: 10.4, gain: 1.4, fade: out_tail}
+  - {type: blast, start: 0.0, end: 10.4, at: 4.5, space: underpass, size: 1.3, gain: 1.6}
+  - {type: debris, at: 5.3, gain: 0.8}
+  # --- カット2（10〜20s）：背後で2回目の爆発 15.63秒 ---
+  - {type: fire_bed, start: 10.0, end: 20.4, gain: 0.45, distant: true}
+  - {type: blast, start: 13.8, end: 20.4, at: 15.63, space: street, size: 1.0, gain: 1.2}
+  - {type: debris, at: 16.2, gain: 0.5}
+  # --- カット3（20〜30s）：セリフの邪魔をしない低い不穏さ ---
+  - {type: fire_bed, start: 20.0, end: 30.9, gain: 0.35, muffle: true, fade: out}
+  - {type: drone, start: 18.0, end: 30.9, gain: 0.55, fade: in}
