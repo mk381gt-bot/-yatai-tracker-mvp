@@ -37,3 +37,14 @@ for i,t in enumerate(["「二度と","　帰って","　くるな」"]):
 d.text((50,520),"母の、",font=ImageFont.truetype(SAN,56),fill=(255,255,255),stroke_width=6,stroke_fill=(0,0,0))
 d.text((50,590),"最後の嘘",font=ImageFont.truetype(SAN,92),fill=(255,50,40),stroke_width=7,stroke_fill=(255,255,255))
 im.save("thumb_D.jpg",quality=92)
+# title-only versions
+im=shade(base(300),640,225);d=ImageDraw.Draw(im)
+f=ImageFont.truetype(SER,108)
+vtext(d,440,20,"二度と",f)
+vtext(d,290,40,"帰ってくるな",f)
+im.save("thumb_E.jpg",quality=92)
+im=shade(base(320),700,230);d=ImageDraw.Draw(im)
+f=ImageFont.truetype(SER,132)
+for i,t in enumerate(["「二度と","　帰って","　くるな」"]):
+    d.text((24,60+i*200),t,font=f,fill=(255,255,255),stroke_width=8,stroke_fill=(0,0,0))
+im.save("thumb_F.jpg",quality=92)
