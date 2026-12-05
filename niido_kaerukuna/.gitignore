@@ -4,3 +4,5 @@ qa.txt
 panels/
 capcut/
 *.zip
+*.wav
+ln.json
