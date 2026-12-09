@@ -8,7 +8,7 @@ WHITE=(255,255,255); MOM=(255,226,120); SAYA=(255,190,200)
 # (start,end, [(rel_start, rel_end or None, lines, color)])
 SEG=[
  (131.8,135.6,[(0,None,["「もう二度と、","帰ってくるな。」"],MOM)]),
- (4.8,10.6,[(0,None,["7年前、俺は800万の","借金を残して、田舎から逃げた。"],WHITE)]),
+ (4.8,10.6,[(0,None,["7年前、俺は800万の","借金を残して、","田舎から逃げた。"],WHITE)]),
  (186.9,193.5,[(0,None,["おばちゃん、家売って","畑も清掃も内職もして","7年働いたんよ。"],SAYA)]),
  (209.3,213.8,[(0,None,["……おばちゃん、死んだよ。","4日前。"],SAYA)]),
  (259.3,264.0,[(0,None,["封筒の底に、古い大学ノートが","一冊入っていた。"],WHITE)]),
@@ -20,11 +20,11 @@ SEG=[
 ]
 END=4.0
 os.makedirs("tmp",exist_ok=True)
-def sub_png(path,lines,color,size=66):
+def sub_png(path,lines,color,size=60):
     im=Image.new("RGBA",(W,520),(0,0,0,0));d=ImageDraw.Draw(im)
     f=ImageFont.truetype(SAN,size)
     for i,t in enumerate(lines):
-        d.text((W//2,40+i*(size+34)),t,font=f,fill=color,stroke_width=7,stroke_fill=(0,0,0),anchor="ma")
+        d.text((490,40+i*(size+30)),t,font=f,fill=color,stroke_width=7,stroke_fill=(0,0,0),anchor="ma")
     im.save(path)
 # title
 im=Image.new("RGBA",(W,400),(0,0,0,0));d=ImageDraw.Draw(im)
@@ -52,11 +52,11 @@ open("tmp/cat.txt","w").write("".join(f"file '{os.path.basename(p)}'\n" for p in
 subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i","tmp/cat.txt","-c","copy","tmp/src.mkv"],check=True)
 # 2) vertical compose
 inputs=["-i","tmp/src.mkv","-i","tmp/title.png","-i","tmp/end.png"]+sum([["-i",s[0]] for s in subs],[])
-fc="[0:v]crop=1440:880:240:0,split[c1][c2];[c1]scale=1080:660[fg];[c2]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[bg];[bg][fg]overlay=0:470[v0];[v0][1:v]overlay=0:40[v1];"
+fc="[0:v]crop=1440:880:240:0,split[c1][c2];[c1]scale=1080:660[fg];[c2]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[bg];[bg][fg]overlay=0:420[v0];[v0][1:v]overlay=0:120[v1];"
 last="v1"
 for k,(png,a,b) in enumerate(subs):
-    fc+=f"[{last}][{k+3}:v]overlay=0:1190:enable='between(t,{a:.2f},{b:.2f})'[w{k}];"; last=f"w{k}"
-fc+=f"[{last}][2:v]overlay=0:1190:enable='gte(t,{endt+0.3:.2f})'[vout];[0:a]loudnorm=I=-14:TP=-1.5[aout]"
+    fc+=f"[{last}][{k+3}:v]overlay=0:1110:enable='between(t,{a:.2f},{b:.2f})'[w{k}];"; last=f"w{k}"
+fc+=f"[{last}][2:v]overlay=0:1110:enable='gte(t,{endt+0.3:.2f})'[vout];[0:a]loudnorm=I=-14:TP=-1.5[aout]"
 subprocess.run(["ffmpeg","-v","error","-y"]+inputs+["-filter_complex",fc,"-map","[vout]","-map","[aout]",
   "-c:v","libx264","-crf","19","-preset","medium","-pix_fmt","yuv420p","-r","24","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","二度と帰ってくるな_ショート.mp4"],check=True)
 print("total",endt+END)
