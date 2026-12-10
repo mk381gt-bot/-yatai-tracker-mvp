@@ -193,7 +193,7 @@ def put(x, t0, gain=1.0):
 for L in lines:
     put(load(L["src"]), L["start"])
 L46 = lines[45]
-put(load(SUKI), SUKI_T)
+# 「好き」は声なし（口の動きと字幕だけ）
 gate = load(os.path.join(AUD, "00_s00_sfx_gate.mp3"))
 def faded(x, fi, fo):
     y = x.copy(); a = int(fi * SR); b = int(fo * SR)
