@@ -1,1 +1,9 @@
 test_vo/
+vo_old/
+parts/
+prev/
+canva_dl/
+mix.wav
+*.log
+__pycache__/
+final_*.mp4
