@@ -1,5 +1,5 @@
 {
- "end": 576.9044840000004,
+ "end": 580.6273420000002,
  "cuts": [
   {
    "cut": "C01",
@@ -143,95 +143,95 @@
   },
   {
    "cut": "C36",
-   "start": 324.31
+   "start": 325.12
   },
   {
    "cut": "C37",
-   "start": 330.1
+   "start": 331.57
   },
   {
    "cut": "C38",
-   "start": 332.52
+   "start": 334.56
   },
   {
    "cut": "C39",
-   "start": 334.72
+   "start": 336.76
   },
   {
    "cut": "C40",
-   "start": 349.73
+   "start": 351.77
   },
   {
    "cut": "C41",
-   "start": 357.15
+   "start": 360.61
   },
   {
    "cut": "C42",
-   "start": 362.9
+   "start": 366.62
   },
   {
    "cut": "C43",
-   "start": 372.4
+   "start": 376.13
   },
   {
    "cut": "C44",
-   "start": 388.83
+   "start": 392.55
   },
   {
    "cut": "C45",
-   "start": 399.79
+   "start": 403.51
   },
   {
    "cut": "C46",
-   "start": 416.94
+   "start": 420.66
   },
   {
    "cut": "C47",
-   "start": 426.32
+   "start": 430.05
   },
   {
    "cut": "C48",
-   "start": 438.63
+   "start": 442.36
   },
   {
    "cut": "C49",
-   "start": 462.29
+   "start": 466.02
   },
   {
    "cut": "C50",
-   "start": 476.18
+   "start": 479.91
   },
   {
    "cut": "C51",
-   "start": 506.12
+   "start": 509.84
   },
   {
    "cut": "C52",
-   "start": 513.56
+   "start": 517.28
   },
   {
    "cut": "C53",
-   "start": 520.82
+   "start": 524.54
   },
   {
    "cut": "C54",
-   "start": 529.14
+   "start": 532.86
   },
   {
    "cut": "C53",
-   "start": 539.59
+   "start": 543.31
   },
   {
    "cut": "C55",
-   "start": 544.1
+   "start": 547.82
   },
   {
    "cut": "C56",
-   "start": 554.3
+   "start": 558.02
   },
   {
    "cut": "C57",
-   "start": 567.62
+   "start": 571.34
   }
  ],
  "lines": [
@@ -241,7 +241,8 @@
    "text": "月に一度しか会えない恋だった。",
    "start": 2.5,
    "dur": 3.16,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/01_s00_N.mp3"
   },
   {
    "id": "02_s00_N",
@@ -249,7 +250,8 @@
    "text": "それでも、僕には十分だった。",
    "start": 6.66,
    "dur": 3.16,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/02_s00_N.mp3"
   },
   {
    "id": "03_s00_N",
@@ -257,7 +259,8 @@
    "text": "あの日の夕方も、いつもの見送りだと思っていた。",
    "start": 11.02,
    "dur": 3.79,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/03_s00_N.mp3"
   },
   {
    "id": "04_s00_N",
@@ -265,7 +268,8 @@
    "text": "本当は、もう少し前から、何かが静かにずれていたのに。",
    "start": 15.81,
    "dur": 5.72,
-   "pause": 2.5
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/04_s00_N.mp3"
   },
   {
    "id": "05_s01_N",
@@ -273,7 +277,8 @@
    "text": "出会ったのは、春だった。",
    "start": 24.03,
    "dur": 2.35,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/05_s01_N.mp3"
   },
   {
    "id": "06_s01_N",
@@ -281,7 +286,8 @@
    "text": "東京の僕の職場に、彼女が派遣社員として入ってきた。",
    "start": 27.18,
    "dur": 4.44,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/06_s01_N.mp3"
   },
   {
    "id": "07_s01_N",
@@ -289,7 +295,8 @@
    "text": "歳はかなり離れていた。最初は、妹みたいだなと思っていた。かわいい子だとは思ったけれど、意識するほどではなかった。",
    "start": 32.42,
    "dur": 9.64,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/07_s01_N.mp3"
   },
   {
    "id": "08_s01_N",
@@ -297,7 +304,8 @@
    "text": "ただ、誰に対しても声がやわらかくて、人への接し方がとても丁寧な人だった。",
    "start": 43.06,
    "dur": 6.35,
-   "pause": 1.8
+   "pause": 1.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/08_s01_N.mp3"
   },
   {
    "id": "09_s02_N",
@@ -305,7 +313,8 @@
    "text": "ある日、職場の何人かで食事に行く話が出た。歳が離れていて正社員の僕は、誘われていなかった。彼女も、誘われたのに行かないらしいと聞いた。気になったわけじゃない。ただ、なんとなく聞いてみた。",
    "start": 51.21,
    "dur": 15.8,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/09_s02_N.mp3"
   },
   {
    "id": "10_s02_boku",
@@ -313,7 +322,8 @@
    "text": "なんで行かないの",
    "start": 67.81,
    "dur": 1.31,
-   "pause": 0.6
+   "pause": 0.6,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/10_s02_boku.mp3"
   },
   {
    "id": "11_s02_kanojo",
@@ -321,7 +331,8 @@
    "text": "一緒に行かないの？",
    "start": 69.72,
    "dur": 2.51,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/11_s02_kanojo.mp3"
   },
   {
    "id": "12_s02_N",
@@ -329,7 +340,8 @@
    "text": "結局、僕も行くことになった。話が特別盛り上がったわけではない。けれど気づけば、最後まで2人で隣に座って、何気ない話をしていた。",
    "start": 73.23,
    "dur": 10.92,
-   "pause": 1.8
+   "pause": 1.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/12_s02_N.mp3"
   },
   {
    "id": "13_s03_N",
@@ -337,7 +349,8 @@
    "text": "それから数日後、なぜそう言ったのか自分でも分からないまま、彼女を誘った。",
    "start": 85.95,
    "dur": 6.19,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/13_s03_N.mp3"
   },
   {
    "id": "14_s03_boku",
@@ -345,7 +358,8 @@
    "text": "今度2人で行かない？",
    "start": 92.94,
    "dur": 2.85,
-   "pause": 0.5
+   "pause": 0.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/14_s03_boku.mp3"
   },
   {
    "id": "15_s03_kanojo",
@@ -353,7 +367,8 @@
    "text": "行きたい",
    "start": 96.28,
    "dur": 1.07,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/15_s03_kanojo.mp3"
   },
   {
    "id": "16_s03_N",
@@ -361,7 +376,8 @@
    "text": "選んだのは、前に付き合っていた人が好きだった、少し高めのイタリアンだった。彼女は「おいしい」と言って食べていた。けれど、帰りがけに、ふとこう言った。",
    "start": 98.36,
    "dur": 12.04,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/16_s03_N.mp3"
   },
   {
    "id": "17_s03_kanojo",
@@ -369,7 +385,8 @@
    "text": "私、そんなに高いものじゃなくてもいいからね",
    "start": 111.2,
    "dur": 4.28,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/17_s03_kanojo.mp3"
   },
   {
    "id": "18_s03_N",
@@ -377,7 +394,8 @@
    "text": "そういえば、いつの間にか彼女の言葉から敬語が消えていた。自然と、次の休みも会うことになった。",
    "start": 116.48,
    "dur": 7.97,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/18_s03_N.mp3"
   },
   {
    "id": "19_s04_N",
@@ -385,7 +403,8 @@
    "text": "初夏の公園。料理が好きな僕は、その日、シチューを作って持っていった。一口食べて、彼女はとても喜んでくれた。",
    "start": 126.45,
    "dur": 8.83,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/19_s04_N.mp3"
   },
   {
    "id": "20_s04_N",
@@ -393,7 +412,8 @@
    "text": "その笑顔が、かわいくて仕方がなかった。だから、自然と気持ちを伝えた。",
    "start": 136.08,
    "dur": 6.11,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/20_s04_N.mp3"
   },
   {
    "id": "21_s04_N",
@@ -401,7 +421,8 @@
    "text": "ただ好きなんじゃない。人への振る舞いを見て尊敬しているから。そばにいて安心できるから。大切にしたいから、好きなんだと。",
    "start": 143.19,
    "dur": 11.0,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/21_s04_N.mp3"
   },
   {
    "id": "22_s04_N",
@@ -409,7 +430,8 @@
    "text": "彼女は涙を浮かべて、僕の腕の中に入ってきた。",
    "start": 155.39,
    "dur": 4.28,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/22_s04_N.mp3"
   },
   {
    "id": "23_s04_kanojo",
@@ -417,7 +439,8 @@
    "text": "私もずっとそう思ってた",
    "start": 160.67,
    "dur": 3.87,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/23_s04_kanojo.mp3"
   },
   {
    "id": "24_s04_N",
@@ -425,7 +448,8 @@
    "text": "そうして、2人の時間が始まった。",
    "start": 166.04,
    "dur": 2.85,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/24_s04_N.mp3"
   },
   {
    "id": "25_s05_N",
@@ -433,7 +457,8 @@
    "text": "一緒にいられた季節は、長くなかった。職場で派遣の打ち切りが決まり、彼女も対象になった。同じころ、家庭の事情で北陸の実家へ帰ることになった。",
    "start": 170.89,
    "dur": 12.04,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/25_s05_N.mp3"
   },
   {
    "id": "26_s05_N",
@@ -441,7 +466,8 @@
    "text": "離れることが決まった日、彼女は迷わずこう言ってくれた。",
    "start": 183.93,
    "dur": 4.99,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/26_s05_N.mp3"
   },
   {
    "id": "27_s05_kanojo",
@@ -449,7 +475,8 @@
    "text": "月に1回でも、半年に1回でも会いたい",
    "start": 189.72,
    "dur": 4.68,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/27_s05_kanojo.mp3"
   },
   {
    "id": "28_s05_N",
@@ -457,7 +484,8 @@
    "text": "夏が来るころ、僕たちの遠距離恋愛が始まった。",
    "start": 195.59,
    "dur": 3.97,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/28_s05_N.mp3"
   },
   {
    "id": "29_s06_N",
@@ -465,7 +493,8 @@
    "text": "月に一度、僕が新幹線に乗って彼女の地元へ向かった。北陸とはいえ、夏の日差しは暑かった。彼女はいつも、僕が取ったホテルまで車で迎えに来てくれた。",
    "start": 201.56,
    "dur": 12.59,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/29_s06_N.mp3"
   },
   {
    "id": "30_s06_N",
@@ -473,7 +502,8 @@
    "text": "ドライブをして、ごはんを食べて、ただ隣にいる。それだけで幸せだった。",
    "start": 214.96,
    "dur": 6.92,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/30_s06_N.mp3"
   },
   {
    "id": "31_s06_N",
@@ -481,7 +511,8 @@
    "text": "四か月で、会えたのはたった四回。けれど、そのたびに胸がいっぱいだった。",
    "start": 222.88,
    "dur": 6.77,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/31_s06_N.mp3"
   },
   {
    "id": "32_s06_N",
@@ -489,7 +520,8 @@
    "text": "会うたび、時計やアクセサリーなど、高すぎないけれど形に残るものを贈っていた。離れている時間も、そばにいられるように。",
    "start": 230.44,
    "dur": 9.4,
-   "pause": 2.2
+   "pause": 2.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/32_s06_N.mp3"
   },
   {
    "id": "33_s07_N",
@@ -497,7 +529,8 @@
    "text": "五か月目。彼女に会いに行く前の日だった。部長に呼び出された。",
    "start": 242.05,
    "dur": 6.11,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/33_s07_N.mp3"
   },
   {
    "id": "34_s07_bucho",
@@ -505,7 +538,8 @@
    "text": "ごめん、次の給料少し遅れる。申し訳ない",
    "start": 248.96,
    "dur": 4.44,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/34_s07_bucho.mp3"
   },
   {
    "id": "35_s07_N",
@@ -513,7 +547,8 @@
    "text": "それだけを告げられた。気になって、仲の良い経理の吉本さんに聞いた。社長が始めた新規事業がうまくいかず、返済が一度ショートしたという。本業で穴埋めしていたが、その影響で本業の売上も落ち始めているらしい。吉本さんは、もう退職を考えているようだった。",
    "start": 254.4,
    "dur": 20.27,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/35_s07_N.mp3"
   },
   {
    "id": "36_s08_N",
@@ -521,7 +556,8 @@
    "text": "翌日、彼女に会った。会社のことは伝えなかった。けれど、一緒にいても頭のどこかにずっと引っかかっていて、それがストレスになっていた。",
    "start": 276.67,
    "dur": 11.65,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/36_s08_N.mp3"
   },
   {
    "id": "37_s08_N",
@@ -529,7 +565,8 @@
    "text": "繊細な彼女には、伝わっていたみたいだった。伝わるようにしてしまった自分がいた。",
    "start": 289.12,
    "dur": 6.77,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/37_s08_N.mp3"
   },
   {
    "id": "38_s08_N",
@@ -537,7 +574,8 @@
    "text": "ふとした拍子に、僕は彼女に少し強く言い返してしまった。彼女は黙って、しばらく僕から離れて歩いていた。",
    "start": 296.89,
    "dur": 9.48,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/38_s08_N.mp3"
   },
   {
    "id": "39_s08_N",
@@ -545,7 +583,8 @@
    "text": "だからそのあと、取り戻すようにいっぱい優しくした。彼女も、いっぱい笑顔で返してくれた。",
    "start": 307.37,
    "dur": 7.31,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/39_s08_N.mp3"
   },
   {
    "id": "40_s09_N",
@@ -553,311 +592,350 @@
    "text": "そして、いつもの時間が来た。",
    "start": 316.69,
    "dur": 2.93,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/40_s09_N.mp3"
   },
   {
    "id": "41_s09_boku",
    "role": "boku",
    "text": "また来月も来るね",
    "start": 321.11,
-   "dur": 2.19,
-   "pause": 1.0
+   "dur": 3.0,
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/short/41_mata_raigetsu_kuru.mp3"
   },
   {
    "id": "42_s09_kanojo",
    "role": "kanojo",
    "text": "うん。わかった。",
-   "start": 324.31,
-   "dur": 2.04,
-   "pause": 1.0
+   "start": 325.12,
+   "dur": 1.96,
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/short/42_un_wakatta.mp3"
   },
   {
    "id": "43_s09_kanojo",
    "role": "kanojo",
    "text": "道混んじゃうから行くね。",
-   "start": 327.34,
-   "dur": 1.96,
-   "pause": 0.8
+   "start": 328.07,
+   "dur": 2.69,
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/short/43_michi_konjau.mp3"
   },
   {
    "id": "44_s09_boku",
    "role": "boku",
    "text": "うん。また来月。",
-   "start": 330.1,
-   "dur": 2.12,
-   "pause": 2.5
+   "start": 331.57,
+   "dur": 2.69,
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/short/44_un_mata_raigetsu.mp3"
   },
   {
    "id": "45_s10_N",
    "role": "N",
    "text": "新幹線に乗るとき、僕はいつも、彼女の車が見える側の席に座っていた。僕がどこにいるか気づいていないだろうに、彼女はいつも手を振ってくれた。",
-   "start": 334.72,
+   "start": 336.76,
    "dur": 12.04,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/45_s10_N.mp3"
   },
   {
    "id": "46_s10_N",
    "role": "N",
    "text": "今日も、そこにいた。新幹線の中の僕には聞こえないのに、彼女の口が動くのが見えた。",
-   "start": 347.76,
+   "start": 349.8,
    "dur": 7.89,
-   "pause": 1.5
+   "pause": 2.92,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/46_s10_N.mp3"
   },
   {
    "id": "47_s10_boku",
    "role": "boku",
    "text": "俺もだよ。",
-   "start": 357.15,
-   "dur": 1.23,
-   "pause": 0.8
+   "start": 360.61,
+   "dur": 1.49,
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/short/47_oremo_dayo.mp3"
   },
   {
    "id": "48_s10_N",
    "role": "N",
    "text": "当たり前だよ。",
-   "start": 359.18,
+   "start": 362.9,
    "dur": 1.72,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/48_s10_N.mp3"
   },
   {
    "id": "49_s10_N",
    "role": "N",
    "text": "でも、そんな好きな子に、今日僕は悲しい思いをさせた。",
-   "start": 362.9,
+   "start": 366.62,
    "dur": 7.0,
-   "pause": 2.5
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/49_s10_N.mp3"
   },
   {
    "id": "50_s11_N",
    "role": "N",
    "text": "次の日出勤すると、上司から、吉本さんが辞めたと聞いた。上司も吉本さんが辞める前に話を聞いて、部長を問い詰めたらしかった。",
-   "start": 372.4,
+   "start": 376.13,
    "dur": 10.27,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/50_s11_N.mp3"
   },
   {
    "id": "51_s11_joshi",
    "role": "joshi",
    "text": "会社はもう長くないかもしれない",
-   "start": 383.47,
+   "start": 387.19,
    "dur": 4.36,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/51_s11_joshi.mp3"
   },
   {
    "id": "52_s11_N",
    "role": "N",
    "text": "給料は、二か月前にも遅れていたのだという。",
-   "start": 388.83,
+   "start": 392.55,
    "dur": 3.79,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/52_s11_N.mp3"
   },
   {
    "id": "53_s11_N",
    "role": "N",
    "text": "一週間後、会社は倒産した。",
-   "start": 393.62,
+   "start": 397.34,
    "dur": 3.97,
-   "pause": 2.2
+   "pause": 2.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/53_s11_N.mp3"
   },
   {
    "id": "54_s12_N",
    "role": "N",
    "text": "幸い、それまでの実績を買われて、関連会社に移ることが決まった。けれど、新しい職場での対応に追われ、かなり疲れていた。息をつく間もないまま、あっという間に、彼女に会いに行く日になった。",
-   "start": 399.79,
+   "start": 403.51,
    "dur": 15.15,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/54_s12_N.mp3"
   },
   {
    "id": "55_s13_N",
    "role": "N",
    "text": "とても疲れていた。",
-   "start": 416.94,
+   "start": 420.66,
    "dur": 2.51,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/55_s13_N.mp3"
   },
   {
    "id": "56_s13_N",
    "role": "N",
    "text": "その日は、ホテルを取らなかった。",
-   "start": 420.65,
+   "start": 424.37,
    "dur": 3.47,
-   "pause": 2.2
+   "pause": 2.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/56_s13_N.mp3"
   },
   {
    "id": "57_s14_N",
    "role": "N",
    "text": "駅に着くと、彼女が迎えに来てくれていた。そのままドライブに行くことにした。とにかく楽しかった。彼女のそばにいることが、いちばん幸せだった。",
-   "start": 426.32,
+   "start": 430.05,
    "dur": 11.31,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/57_s14_N.mp3"
   },
   {
    "id": "58_s14_N",
    "role": "N",
    "text": "でも、いつも優しくできる自信が、もうなくなっていた。",
-   "start": 438.63,
+   "start": 442.36,
    "dur": 5.07,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/58_s14_N.mp3"
   },
   {
    "id": "59_s14_kanojo",
    "role": "kanojo",
    "text": "何かあるなら言って",
-   "start": 445.2,
+   "start": 448.92,
    "dur": 2.69,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/59_s14_kanojo.mp3"
   },
   {
    "id": "60_s14_N",
    "role": "N",
    "text": "それは、彼女の優しさだったんだろう。でも、その時の僕には、強い言葉に聞こえてしまった。",
-   "start": 448.89,
+   "start": 452.61,
    "dur": 8.52,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/60_s14_N.mp3"
   },
   {
    "id": "61_s14_boku",
    "role": "boku",
    "text": "別にないからいい",
-   "start": 458.21,
+   "start": 461.93,
    "dur": 2.59,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/61_s14_boku.mp3"
   },
   {
    "id": "62_s14_N",
    "role": "N",
    "text": "そのまま、言葉をなくした。いつもなら食事をして、その後も一緒にいるのに。僕たちは無言のまま、夜になるまで車を走らせた。",
-   "start": 462.29,
+   "start": 466.02,
    "dur": 11.39,
-   "pause": 2.5
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/62_s14_N.mp3"
   },
   {
    "id": "63_s15_boku",
    "role": "boku",
    "text": "駅に行ってくれ",
-   "start": 476.18,
+   "start": 479.91,
    "dur": 2.12,
-   "pause": 0.8
+   "pause": 0.8,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/63_s15_boku.mp3"
   },
   {
    "id": "64_s15_kanojo",
    "role": "kanojo",
    "text": "ホテルじゃないの？",
-   "start": 479.1,
+   "start": 482.82,
    "dur": 1.65,
-   "pause": 0.6
+   "pause": 0.6,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/64_s15_kanojo.mp3"
   },
   {
    "id": "65_s15_boku",
    "role": "boku",
    "text": "駅でいい",
-   "start": 481.34,
+   "start": 485.07,
    "dur": 1.8,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/65_s15_boku.mp3"
   },
   {
    "id": "66_s15_N",
    "role": "N",
    "text": "駅に着いた車の中で、全部伝えた。会社が潰れたこと。仕事が変わってかなり大変なこと。給料も減ったこと。もう、なかなか会いに来られないかもしれないこと。",
-   "start": 485.15,
+   "start": 488.87,
    "dur": 14.11,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/66_s15_N.mp3"
   },
   {
    "id": "67_s15_kanojo",
    "role": "kanojo",
    "text": "半年に1回でもいいから、来てほしい",
-   "start": 500.75,
+   "start": 504.48,
    "dur": 3.87,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/67_s15_kanojo.mp3"
   },
   {
    "id": "68_s15_boku",
    "role": "boku",
    "text": "また連絡する",
-   "start": 506.12,
+   "start": 509.84,
    "dur": 2.27,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/68_s15_boku.mp3"
   },
   {
    "id": "69_s15_N",
    "role": "N",
    "text": "そう言って、車を降りた。",
-   "start": 509.59,
+   "start": 513.32,
    "dur": 2.77,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/69_s15_N.mp3"
   },
   {
    "id": "70_s15_N",
    "role": "N",
    "text": "今日は、彼女が見えないほうの席に座って帰った。",
-   "start": 513.56,
+   "start": 517.28,
    "dur": 4.75,
-   "pause": 2.5
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/70_s15_N.mp3"
   },
   {
    "id": "71_s16_N",
    "role": "N",
    "text": "二日後、彼女から電話があった。",
-   "start": 520.82,
+   "start": 524.54,
    "dur": 3.4,
-   "pause": 1.0
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/71_s16_N.mp3"
   },
   {
    "id": "72_s16_kanojo",
    "role": "kanojo",
    "text": "もう来ないの？",
-   "start": 525.21,
+   "start": 528.93,
    "dur": 2.43,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/72_s16_kanojo.mp3"
   },
   {
    "id": "73_s16_boku",
    "role": "boku",
    "text": "ごめん。ここまでにしとく。俺といても、幸せにしてあげられる自信がない",
-   "start": 529.14,
+   "start": 532.86,
    "dur": 9.25,
-   "pause": 1.2
+   "pause": 1.2,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/73_s16_boku.mp3"
   },
   {
    "id": "74_s16_kanojo",
    "role": "kanojo",
    "text": "そんなことない",
-   "start": 539.59,
+   "start": 543.31,
    "dur": 2.51,
-   "pause": 2.0
+   "pause": 2.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/74_s16_kanojo.mp3"
   },
   {
    "id": "75_s16_N",
    "role": "N",
    "text": "そのあと、LINEで少し話したけれど、彼女の声を聞いたのは、それが最後になった。",
-   "start": 544.1,
+   "start": 547.82,
    "dur": 7.71,
-   "pause": 2.5
+   "pause": 2.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/75_s16_N.mp3"
   },
   {
    "id": "76_s17_N",
    "role": "N",
    "text": "その後、移った会社も辞めて、別の仕事に就いた。今は家庭も持っている。",
-   "start": 554.3,
+   "start": 558.02,
    "dur": 6.27,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/76_s17_N.mp3"
   },
   {
    "id": "77_s17_N",
    "role": "N",
    "text": "それでも、たまに彼女を思い出してしまう。",
-   "start": 562.07,
+   "start": 565.79,
    "dur": 4.05,
-   "pause": 1.5
+   "pause": 1.5,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/77_s17_N.mp3"
   },
   {
    "id": "78_s17_N",
    "role": "N",
    "text": "冬の夕方、窓の外で手を振っていた姿を。",
-   "start": 567.62,
+   "start": 571.34,
    "dur": 4.28,
-   "pause": 3.0
+   "pause": 3.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/78_s17_N.mp3"
   }
  ]
 }
