@@ -39,12 +39,21 @@ assert len(script) == len(manifest) == 78
 # ---------- 時間割 ----------
 INTRO = 2.5          # 改札の環境音だけが鳴る時間
 TAIL = 2.0           # 最後の間のあとに残す余韻
+# 改札〜発車はショート版の音声をそのまま使う
+SH = os.path.join(AUD, "short")
+SHORT_VOICE = {"41": os.path.join(SH, "41_mata_raigetsu_kuru.mp3"), "42": os.path.join(SH, "42_un_wakatta.mp3"),
+               "43": os.path.join(SH, "43_michi_konjau.mp3"), "44": os.path.join(SH, "44_un_mata_raigetsu.mp3"),
+               "47": os.path.join(SH, "47_oremo_dayo.mp3")}
+SUKI = os.path.join(SH, "46b_suki.mp3")
 lines = []
 t = INTRO
 for (role, text, pause), mf in zip(script, manifest):
     assert mf["id"].endswith(role)
-    d = dur(os.path.join(AUD, mf["id"] + ".mp3"))
-    lines.append({"id": mf["id"], "role": role, "text": text, "start": t, "dur": d, "pause": pause})
+    src = SHORT_VOICE.get(mf["id"][:2], os.path.join(AUD, mf["id"] + ".mp3"))
+    d = dur(src)
+    if mf["id"][:2] == "46":   # 口が「好き」と動く無音に、ショートの「好き」を入れる
+        pause = max(pause, dur(SUKI) + 1.2)
+    lines.append({"id": mf["id"], "role": role, "text": text, "start": t, "dur": d, "pause": pause, "src": src})
     t += d + pause
 END = t + TAIL
 
@@ -169,16 +178,29 @@ mix = np.zeros(int((END + 1) * SR), dtype=np.float32)
 def put(x, t0, gain=1.0):
     i = int(t0 * SR); mix[i:i + len(x)] += x[:len(mix) - i] * gain
 for L in lines:
-    put(load(os.path.join(AUD, L["id"] + ".mp3")), L["start"])
+    put(load(L["src"]), L["start"])
+L46 = lines[45]
+SUKI_T = L46["start"] + L46["dur"] + 0.5
+put(load(SUKI), SUKI_T)
 gate = load(os.path.join(AUD, "00_s00_sfx_gate.mp3"))
 def faded(x, fi, fo):
     y = x.copy(); a = int(fi * SR); b = int(fo * SR)
     y[:a] *= np.linspace(0, 1, a); y[-b:] *= np.linspace(1, 0, b); return y
 put(faded(gate, 0.8, 2.5), 0.0, 0.9)                                  # 冒頭の改札
-s09 = lines[39]["start"] - 1.0                                        # 改札の別れの場面に薄く
-put(faded(gate, 1.5, 2.0), s09, 0.35)
-put(faded(gate, 1.5, 2.0), s09 + 5.0, 0.35)
-put(faded(gate, 1.5, 3.0), after(44) - 0.5, 0.35)
+# 改札〜発車：ショート版の効果音（駅のざわめき・改札と足音・新幹線の発車）
+station = load(os.path.join(SH, "se_station.mp3"))
+s09 = lines[39]["start"] - 1.0
+s10 = lines[44]["start"] - 0.8
+k = s09
+while k < s10:
+    seg_len = min(len(station) / SR, s10 + 1.5 - k)
+    put(faded(station[:int(seg_len * SR)], 1.0, 1.0), k, 0.45)
+    k += seg_len - 1.0
+put(faded(load(os.path.join(SH, "se_gate.mp3")), 0.05, 0.8), after(44) - 0.2, 0.6)
+train = load(os.path.join(SH, "se_train.mp3"))
+tr_end = lines[48]["start"] + lines[48]["dur"] + lines[48]["pause"]
+tlen = min(len(train) / SR, tr_end - s10)
+put(faded(train[:int(tlen * SR)], 1.5, 2.5), s10, 0.4)
 wav = os.path.join(WD, "mix.wav")
 pcm = np.clip(mix, -1, 1)
 sh_in = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
@@ -214,6 +236,7 @@ for i, L in enumerate(lines):
             body = "「" + body + "」"
         style = "N" if L["role"] == "N" else "Talk"
         ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},{style},,0,0,0,,{wrap(body)}")
+ev.append(f"Dialogue: 0,{ts(SUKI_T)},{ts(SUKI_T + dur(SUKI) + 0.6)},Talk,,0,0,0,,「好き」")
 ass = os.path.join(WD, "subs.ass")
 open(ass, "w", encoding="utf-8").write(f"""[Script Info]
 ScriptType: v4.00+
