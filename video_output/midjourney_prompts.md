@@ -13,7 +13,7 @@ Wide shot of a small band of six Ice Age humans walking in a single line across 
 ```
 動き：`the group keeps walking slowly to the right, number of people stays the same, snow falls gently, static camera, very slow push-in`
 
-## B：怪我をした仲間（第二章「シャニダール」約1:34〜1:54・約20秒）
+## B：怪我をした仲間（第二章「シャニダール」約2:02〜2:22・約20秒）
 左側に文字を重ねます。人物は右寄りにしてください。
 
 ```
@@ -21,7 +21,7 @@ Medium shot inside a rock shelter at night, an older Neanderthal man with a badl
 ```
 動き：`the companion slowly hands the food to the injured man, the injured man stays seated and still, firelight flickers softly, static camera, faces stay in shadow`
 
-## C：吹雪の夜、火を分け合う（第四章「山小屋のたとえ」約4:22〜4:37・約15秒）
+## C：吹雪の夜、火を分け合う（第四章「山小屋のたとえ」約5:20〜5:36・約15秒）
 画面の **上** に文字を重ねます。上部は暗く空けてください。
 
 ```
@@ -29,7 +29,7 @@ Medium wide shot of four Ice Age people huddled close together under a rock over
 ```
 動き：`snow blows sideways outside, the people stay still and close together, one hand slowly places a stick on the fire, static camera`
 
-## D：エンディング（終章の最後の2文〜終わり 約7:27〜7:46・約19秒）
+## D：エンディング（終章の最後の2文〜終わり 約9:41〜10:00・約19秒）
 画面の **上** に結びの文字を重ねます。
 
 ```
