@@ -60,5 +60,5 @@
 
 ## アップロード時の設定
 
-- ロング・ショートとも、Midjourneyの写実的な映像が入るので「改変または合成されたコンテンツ」は **はい**
+- ロング・ショートとも、写実的なAI画像（Codexの静止画）が入るので「改変または合成されたコンテンツ」は **はい**
 - サムネイル：thumbnail_photo.jpg（メイン・Codexの静止画B）、thumbnail_A.jpg・thumbnail_B.jpg（予備・図のみ）。YouTube Studioの「テストと比較」で比べるのがおすすめ
