@@ -123,6 +123,9 @@ for name in sorted({c[0] for c in CUTS}):
     im.save(out)
 
 # ---------- カットごとの映像 ----------
+# 動画素材を使うカット: (ファイル, 動画内の秒, その秒を合わせる絶対時刻)
+SUKI_T = lines[45]["start"] + lines[45]["dur"] + 0.5
+MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki.mp4"), 3.6, SUKI_T)}  # 2回目の口の動き＝「好き」
 starts = [c[1] for c in CUTS]
 T = []   # i番目とi+1番目のあいだの切り替え時間
 for i in range(len(CUTS) - 1):
@@ -136,6 +139,16 @@ for i, (name, s, mv) in enumerate(CUTS):
     if os.path.exists(out):
         continue
     n = int(round((b - a) * FPS))
+    if name in MOVIE:
+        mp, vt, at_ = MOVIE[name]
+        v0 = vt - (at_ - a)          # 区間の頭に当たる動画内の秒
+        hold = max(0.0, -v0)         # 足りない分は最初のコマで止めて待つ
+        vf = (f"scale=1964:1080,crop=1920:1080,fps={FPS},"
+              f"tpad=start_duration={hold:.3f}:start_mode=clone,format=yuv420p")
+        sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(v0, 0.0):.3f}", "-i", mp, "-an", "-vf", vf,
+            "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", out])
+        print(f"v{i:02d} {name} {b - a:6.2f}s movie v0={v0:.2f} hold={hold:.2f}", flush=True)
+        continue
     p = f"(on/{max(n - 1, 1)})"
     zin, zout = "1.0", "1.08"
     if mv == "in":
@@ -180,7 +193,6 @@ def put(x, t0, gain=1.0):
 for L in lines:
     put(load(L["src"]), L["start"])
 L46 = lines[45]
-SUKI_T = L46["start"] + L46["dur"] + 0.5
 put(load(SUKI), SUKI_T)
 gate = load(os.path.join(AUD, "00_s00_sfx_gate.mp3"))
 def faded(x, fi, fo):
