@@ -7,3 +7,4 @@ mix.wav
 *.log
 __pycache__/
 final_*.mp4
+bgm.mp3
