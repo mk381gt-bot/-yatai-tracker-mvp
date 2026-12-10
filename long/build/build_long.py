@@ -125,7 +125,7 @@ for name in sorted({c[0] for c in CUTS}):
 # ---------- カットごとの映像 ----------
 # 動画素材を使うカット: (ファイル, 動画内の秒, その秒を合わせる絶対時刻)
 SUKI_T = lines[45]["start"] + lines[45]["dur"] + 0.5
-MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki.mp4"), 3.6, SUKI_T)}  # 2回目の口の動き＝「好き」
+MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki.mp4"), 0.45, SUKI_T + 0.3)}  # 最初のはっきりした口の動き＝「好き」（字幕の出だしに合わせる）
 starts = [c[1] for c in CUTS]
 T = []   # i番目とi+1番目のあいだの切り替え時間
 for i in range(len(CUTS) - 1):
@@ -143,8 +143,11 @@ for i, (name, s, mv) in enumerate(CUTS):
         mp, vt, at_ = MOVIE[name]
         v0 = vt - (at_ - a)          # 区間の頭に当たる動画内の秒
         hold = max(0.0, -v0)         # 足りない分は最初のコマで止めて待つ
-        vf = (f"scale=1964:1080,crop=1920:1080,fps={FPS},"
-              f"tpad=start_duration={hold:.3f}:start_mode=clone,format=yuv420p")
+        nn = max(n - 1, 1)
+        vf = (f"scale=3928:2160,crop=3840:2160,fps={FPS},"
+              f"tpad=start_duration={hold:.3f}:start_mode=clone,"
+              f"zoompan=z='1+0.06*on/{nn}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps={FPS},"
+              f"format=yuv420p")
         sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(v0, 0.0):.3f}", "-i", mp, "-an", "-vf", vf,
             "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", out])
         print(f"v{i:02d} {name} {b - a:6.2f}s movie v0={v0:.2f} hold={hold:.2f}", flush=True)
