@@ -248,7 +248,7 @@ for i, L in enumerate(lines):
             body = "「" + body + "」"
         style = "N" if L["role"] == "N" else "Talk"
         ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},{style},,0,0,0,,{wrap(body)}")
-ev.append(f"Dialogue: 0,{ts(SUKI_T)},{ts(SUKI_T + dur(SUKI) + 0.6)},Talk,,0,0,0,,「好き」")
+ev.append(f"Dialogue: 0,{ts(SUKI_T + 0.3)},{ts(SUKI_T + dur(SUKI) + 0.6)},Talk,,0,0,0,,「好き」")
 ass = os.path.join(WD, "subs.ass")
 open(ass, "w", encoding="utf-8").write(f"""[Script Info]
 ScriptType: v4.00+
