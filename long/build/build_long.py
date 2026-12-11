@@ -1,6 +1,6 @@
 """ロング版の組み立て。
 使い方: python3 build/build_long.py <作業フォルダ>
-long/images の静止画57枚と long/audio の音声78本＋環境音から、
+long/images の静止画61枚と long/audio の音声81本＋環境音から、
 字幕入り・ゆっくり寄り引きする 1920x1080 の動画を作る。
 """
 import json, os, re, subprocess, sys
@@ -24,17 +24,17 @@ def dur(p):
                                  "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
 
 # ---------- 台本（字幕の文字と間） ----------
-ROLE = {"N": "N", "僕": "boku", "彼女": "kanojo", "部長": "bucho", "上司": "joshi"}
+ROLE = {"N": "N", "僕": "boku", "彼女": "kanojo", "部長": "bucho", "上司": "joshi", "子供": "kodomo", "旦那": "danna"}
 script = []
 for ln in open(os.path.join(LONG, "SCRIPT_long.md"), encoding="utf-8"):
-    m = re.match(r"^(N|僕|彼女|部長|上司): (.*?) \[(.*)\]\s*$", ln)
+    m = re.match(r"^(N|僕|彼女|部長|上司|子供|旦那): (.*?) \[(.*)\]\s*$", ln)
     if not m:
         continue
     who, text, br = m.groups()
     pause = float(re.findall(r"[\d.]+", br)[-1])
     script.append((ROLE[who], text.strip("「」"), pause))
 manifest = json.load(open(os.path.join(AUD, "manifest.json"), encoding="utf-8"))
-assert len(script) == len(manifest) == 78
+assert len(script) == len(manifest) == 81
 
 # ---------- 時間割 ----------
 INTRO = 2.5          # 改札の環境音だけが鳴る時間
@@ -94,10 +94,13 @@ CUTS = [
     ("C50", at(63), "in"), ("C51", at(68), "out"), ("C52", at(70), "in"),
     ("C53", at(71), "in"), ("C54", at(73), "in"), ("C53", at(74), "out"), ("C55", at(75), "in"),
     ("C56", at(76), "in"), ("C57", at(78), "out"),
+    # 18. エンディング：彼女のその後（公園）
+    ("C58", after(78) + 2.7, "in"), ("C59", at(79) - 0.3, "right"), ("C60", at(81) - 0.3, "in"),
+    ("C61", after(81) + 1.2, "out"),
 ]
 assert all(CUTS[i][1] + 1.2 < CUTS[i+1][1] for i in range(len(CUTS)-1)), [(CUTS[i][0], round(CUTS[i+1][1]-CUTS[i][1],2)) for i in range(len(CUTS)-1)]
 SCENE_START = {"C01", "C03", "C06", "C10", "C14", "C19", "C22", "C28", "C31", "C35", "C39", "C43",
-               "C45", "C46", "C47", "C50", "C53", "C56"}
+               "C45", "C46", "C47", "C50", "C53", "C56", "C58"}
 
 # ---------- 画像の下ごしらえ（ぼかし・拡大） ----------
 def soft_blur(im, box, radius=18, feather=40):
@@ -216,6 +219,13 @@ train = load(os.path.join(SH, "se_train.mp3"))
 tr_end = lines[48]["start"] + lines[48]["dur"] + lines[48]["pause"]
 tlen = min(len(train) / SR, tr_end - s10)
 put(faded(train[:int(tlen * SR)], 1.5, 2.5), s10, 0.4)
+# エンディング：初夏の公園の環境音（鳥・風・遠くの子どもの声）
+park = load(os.path.join(AUD, "se_park.mp3"))
+while len(park) / SR < 40:   # 短ければ1秒重ねてつなぐ
+    o = SR; park = np.concatenate([park[:-o], park[-o:] * np.linspace(1, 0, o) + park[:o] * np.linspace(0, 1, o), park[o:]])
+p0 = after(78) + 2.2
+plen = min(len(park) / SR, END - p0)
+put(faded(park[:int(plen * SR)], 1.5, 3.0), p0, 0.35)
 wav = os.path.join(WD, "mix.wav")
 pcm = np.clip(mix, -1, 1)
 sh_in = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",

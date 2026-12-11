@@ -598,5 +598,26 @@
   "text": "冬の夕方、窓の外で手を振っていた姿を。",
   "prompt_v2": "[softly] 冬の夕方、窓の外で、手を振っていた姿を。",
   "prompt_v3": "[calm] 冬の夕方、窓の外で、手を振っていた姿を。"
+ },
+ {
+  "id": "79_s18_kodomo",
+  "speaker": "子供",
+  "voice": "DUaaauk49y0Nnf8ba7Ak",
+  "text": "ママのシチュー、サイコー！",
+  "prompt_v2": "[excited, childlike] ママのシチュー、サイコー！"
+ },
+ {
+  "id": "80_s18_danna",
+  "speaker": "旦那",
+  "voice": "Sr9wtsKlCwxkw2g6rTNe",
+  "text": "ほんと。ママの料理は、サイコーだな",
+  "prompt_v2": "[warm, smiling] ほんと。ママの料理は、サイコーだな。"
+ },
+ {
+  "id": "81_s18_kanojo",
+  "speaker": "彼女",
+  "voice": "RBnMinrYKeccY3vaUxlZ",
+  "text": "ふふ。……ピクニックには、シチューでしょ",
+  "prompt_v2": "[soft laugh, gentle] ふふ。……ピクニックには、シチューでしょ。"
  }
 ]
