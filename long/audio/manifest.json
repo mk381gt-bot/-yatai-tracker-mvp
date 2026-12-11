@@ -604,7 +604,8 @@
   "speaker": "子供",
   "voice": "DUaaauk49y0Nnf8ba7Ak",
   "text": "ママのシチュー、サイコー！",
-  "prompt_v2": "[excited, childlike] ママのシチュー、サイコー！"
+  "prompt_v2": "[excited, childlike] ママのシチュー、サイコー！",
+  "note": "Kotoの声を4半音上げて子供らしく（asetrate×1.2599, atempo×0.7937）"
  },
  {
   "id": "80_s18_danna",
