@@ -42,7 +42,7 @@ TAIL = 2.0           # 最後の間のあとに残す余韻
 # 改札〜発車はショート版の音声をそのまま使う
 SH = os.path.join(AUD, "short")
 SHORT_VOICE = {"41": os.path.join(SH, "41_mata_raigetsu_kuru.mp3"), "42": os.path.join(SH, "42_un_wakatta.mp3"),
-               "43": os.path.join(SH, "43_michi_konjau.mp3"), "44": os.path.join(SH, "44_un_mata_raigetsu.mp3"),
+               "43": os.path.join(SH, "43_michi_konjau_1.mp3"), "44": os.path.join(SH, "44_un_mata_raigetsu.mp3"),
                "47": os.path.join(SH, "47_oremo_dayo.mp3")}
 SUKI = os.path.join(SH, "46b_suki.mp3")
 lines = []
