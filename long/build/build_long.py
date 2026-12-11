@@ -125,7 +125,7 @@ for name in sorted({c[0] for c in CUTS}):
 # ---------- カットごとの映像 ----------
 # 動画素材を使うカット: (ファイル, 動画内の秒, その秒を合わせる絶対時刻)
 SUKI_T = lines[45]["start"] + lines[45]["dur"] + 0.5
-MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki.mp4"), 0.45, SUKI_T + 0.3)}  # 最初のはっきりした口の動き＝「好き」（字幕の出だしに合わせる）
+MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki_B.mp4"), 0.2, SUKI_T + 0.3)}  # B版：大きく「す・き」と動く口の出だしを字幕に合わせる
 starts = [c[1] for c in CUTS]
 T = []   # i番目とi+1番目のあいだの切り替え時間
 for i in range(len(CUTS) - 1):
