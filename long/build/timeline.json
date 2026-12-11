@@ -1,5 +1,5 @@
 {
- "end": 575.4550999999999,
+ "end": 596.477956,
  "cuts": [
   {
    "cut": "C01",
@@ -232,6 +232,22 @@
   {
    "cut": "C57",
    "start": 566.25
+  },
+  {
+   "cut": "C58",
+   "start": 572.26
+  },
+  {
+   "cut": "C59",
+   "start": 576.16
+  },
+  {
+   "cut": "C60",
+   "start": 584.31
+  },
+  {
+   "cut": "C61",
+   "start": 589.98
   }
  ],
  "lines": [
@@ -934,8 +950,35 @@
    "text": "冬の夕方、窓の外で手を振っていた姿を。",
    "start": 566.25,
    "dur": 4.21,
-   "pause": 3.0,
+   "pause": 6.0,
    "src": "/home/user/-yatai-tracker-mvp/long/audio/78_s17_N.mp3"
+  },
+  {
+   "id": "79_s18_kodomo",
+   "role": "kodomo",
+   "text": "ママのシチュー、サイコー！",
+   "start": 576.46,
+   "dur": 2.69,
+   "pause": 0.6,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/79_s18_kodomo.mp3"
+  },
+  {
+   "id": "80_s18_danna",
+   "role": "danna",
+   "text": "ほんと。ママの料理は、サイコーだな",
+   "start": 579.75,
+   "dur": 3.87,
+   "pause": 1.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/80_s18_danna.mp3"
+  },
+  {
+   "id": "81_s18_kanojo",
+   "role": "kanojo",
+   "text": "ふふ。……ピクニックには、シチューでしょ",
+   "start": 584.61,
+   "dur": 3.87,
+   "pause": 6.0,
+   "src": "/home/user/-yatai-tracker-mvp/long/audio/81_s18_kanojo.mp3"
   }
  ]
 }
