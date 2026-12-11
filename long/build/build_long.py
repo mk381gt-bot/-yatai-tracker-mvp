@@ -230,6 +230,54 @@ while len(park) / SR < 40:   # 短ければ1秒重ねてつなぐ
 p0 = after(78) + 1.0
 plen = min(len(park) / SR, END - p0)
 put(faded(park[:int(plen * SR)], 1.5, 3.0), p0, 0.35)
+
+# ---------- 効果音（場面の音） ----------
+SFX = os.path.join(AUD, "sfx")
+def looped(x, secs):
+    """secs 秒に足りなければ 1 秒重ねてつなぐ"""
+    o = SR
+    while len(x) / SR < secs:
+        x = np.concatenate([x[:-o], x[-o:] * np.linspace(1, 0, o) + x[:o] * np.linspace(0, 1, o), x[o:]])
+    return x
+def bed(name, t0, t1, gain, fi=1.5, fo=2.0):
+    x = looped(load(os.path.join(SFX, name)), t1 - t0)
+    put(faded(x[:int((t1 - t0) * SR)], fi, fo), t0, gain)
+def Ls(i): return lines[i - 1]["start"]
+def Le(i): return lines[i - 1]["start"] + lines[i - 1]["dur"]
+bed("office.mp3", Ls(6) - 0.5, Ls(9) - 0.3, 0.22)            # 1. 東京の職場
+bed("restaurant.mp3", Ls(9) - 0.3, Le(12) + 1.0, 0.22)       # 2. 職場の食事会
+bed("restaurant.mp3", Ls(16) - 0.3, Ls(18) - 0.2, 0.22)      # 3. イタリアン
+bed("../se_park.mp3", Ls(19) - 0.5, Le(24) + 1.0, 0.25)  # 4. 初夏の公園
+bed("car_drive.mp3", Ls(30) - 0.3, Ls(31) - 0.3, 0.22)      # 6. ドライブ
+bed("office.mp3", Ls(33) - 0.3, Ls(36) - 0.5, 0.18)         # 7. 部長に呼び出される
+bed("office.mp3", Ls(50) - 0.5, Ls(53) - 0.3, 0.18)         # 11. 倒産の知らせ
+bed("car_drive.mp3", Ls(57) - 0.5, Ls(66) - 0.3, 0.26, 2.0, 2.5)  # 14〜15. 最後のドライブ→駅へ
+put(load(os.path.join(SFX, "car_door.mp3")), Ls(69) + 0.4, 0.6)   # 15. 車を降りる
+put(load(os.path.join(SFX, "phone_vibe.mp3")), Le(71) - 0.2, 0.55)  # 16. 彼女からの電話
+
+# ---------- 音楽（声の間は少し下げる） ----------
+BGM = os.path.join(AUD, "bgm")
+music = np.zeros_like(mix)
+def bgm(name, t0, t1, gain, src_off=0.0, fi=3.0, fo=4.0):
+    x = load(os.path.join(BGM, name))[int(src_off * SR):]
+    x = x[:int((t1 - t0) * SR)]
+    x = faded(x, fi, min(fo, len(x) / SR / 2))
+    i = int(t0 * SR); music[i:i + len(x)] += x[:len(music) - i] * gain
+bgm("inst_A.m4a", Ls(5) - 1.5, Ls(33) - 1.0, 0.24)          # 出会い〜遠距離の日々
+bgm("inst_C.m4a", Ls(33) - 0.5, Ls(40) - 1.0, 0.22)         # 会社の危機〜5回目の再会
+bgm("inst_B.m4a", Ls(50) - 1.0, Ls(76) - 1.0, 0.22)         # 倒産〜電話
+SONG_VOCAL = 16.7                                          # 「静かなエンディング」の歌い出し
+song_t0 = Le(81) + 0.8 - SONG_VOCAL
+bgm("song_shizukana_ending.m4a", song_t0, END, 0.26, fi=4.0, fo=4.5)
+# 声が出ている間は音楽を 6dB 下げる（前後 0.4 秒でなめらかに）
+speech = np.zeros(len(music), dtype=np.float32)
+for L in lines:
+    speech[int((L["start"] - 0.2) * SR):int((L["start"] + L["dur"] + 0.2) * SR)] = 1.0
+k = int(0.4 * SR)
+cs = np.concatenate([[0.0], np.cumsum(speech, dtype=np.float64)])
+idx = np.arange(len(speech))
+speech = ((cs[np.minimum(idx + k // 2, len(speech))] - cs[np.maximum(idx - k // 2, 0)]) / k).astype(np.float32)
+mix += music * (1.0 - 0.5 * speech)
 wav = os.path.join(WD, "mix.wav")
 pcm = np.clip(mix, -1, 1)
 sh_in = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
