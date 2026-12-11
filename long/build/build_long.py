@@ -56,6 +56,10 @@ for (role, text, pause), mf in zip(script, manifest):
     lines.append({"id": mf["id"], "role": role, "text": text, "start": t, "dur": d, "pause": pause, "src": src})
     t += d + pause
 END = t + TAIL
+# エンディング曲「静かなエンディング」は、反対側の席に座って帰る場面（70行目）から始める。
+# 2番の「昨日の痛みは遠く流れる」（曲の87.2秒）を歌い切るところまで映像を延ばす
+SONG_T0 = lines[69]["start"] - 1.0
+END = max(END, SONG_T0 + 88.8)
 
 def sentences(text):
     return [s for s in re.findall(r"[^。？]+[。？]?", text) if s.strip()]
@@ -265,10 +269,10 @@ def bgm(name, t0, t1, gain, src_off=0.0, fi=3.0, fo=4.0):
     i = int(t0 * SR); music[i:i + len(x)] += x[:len(music) - i] * gain
 bgm("inst_A.m4a", Ls(5) - 1.5, Ls(33) - 1.0, 0.24)          # 出会い〜遠距離の日々
 bgm("inst_C.m4a", Ls(33) - 0.5, Ls(40) - 1.0, 0.22)         # 会社の危機〜5回目の再会
-bgm("inst_B.m4a", Ls(50) - 1.0, Ls(76) - 1.0, 0.22)         # 倒産〜電話
-SONG_VOCAL = 16.7                                          # 「静かなエンディング」の歌い出し
-song_t0 = Le(81) + 0.8 - SONG_VOCAL
-bgm("song_shizukana_ending.m4a", song_t0, END, 0.26, fi=4.0, fo=4.5)
+bgm("inst_B.m4a", Ls(50) - 1.0, Ls(70) - 0.3, 0.22)         # 倒産〜駅で
+bgm_main = music.copy(); music[:] = 0
+bgm("song_shizukana_ending.m4a", SONG_T0, END, 0.26, fi=2.5, fo=3.5)   # 反対の席〜最後まで
+song = music.copy(); music = bgm_main
 # 声が出ている間は音楽を 6dB 下げる（前後 0.4 秒でなめらかに）
 speech = np.zeros(len(music), dtype=np.float32)
 for L in lines:
@@ -278,6 +282,7 @@ cs = np.concatenate([[0.0], np.cumsum(speech, dtype=np.float64)])
 idx = np.arange(len(speech))
 speech = ((cs[np.minimum(idx + k // 2, len(speech))] - cs[np.maximum(idx - k // 2, 0)]) / k).astype(np.float32)
 mix += music * (1.0 - 0.5 * speech)
+mix += song * (1.0 - 0.7 * speech)   # 歌は声とぶつかるので、セリフの間は深めに下げる
 wav = os.path.join(WD, "mix.wav")
 pcm = np.clip(mix, -1, 1)
 sh_in = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
