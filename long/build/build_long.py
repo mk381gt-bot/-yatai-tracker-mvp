@@ -95,7 +95,7 @@ CUTS = [
     ("C53", at(71), "in"), ("C54", at(73), "in"), ("C53", at(74), "out"), ("C55", at(75), "in"),
     ("C56", at(76), "in"), ("C57", at(78), "out"),
     # 18. エンディング：彼女のその後（公園）
-    ("C58", after(78) + 2.7, "in"), ("C59", at(79) - 0.3, "right"), ("C60", at(81) - 0.3, "in"),
+    ("C58", after(78) + 1.5, "in"), ("C59", at(79) - 0.3, "right"), ("C60", at(81) - 0.3, "in"),
     ("C61", after(81) + 1.2, "out"),
 ]
 assert all(CUTS[i][1] + 1.2 < CUTS[i+1][1] for i in range(len(CUTS)-1)), [(CUTS[i][0], round(CUTS[i+1][1]-CUTS[i][1],2)) for i in range(len(CUTS)-1)]
@@ -129,6 +129,10 @@ for name in sorted({c[0] for c in CUTS}):
 # 動画素材を使うカット: (ファイル, 動画内の秒, その秒を合わせる絶対時刻)
 SUKI_T = lines[45]["start"] + lines[45]["dur"] + 0.5
 MOVIE = {"C40": (os.path.join(LONG, "movies", "C40_suki_B.mp4"), 0.2, SUKI_T + 0.3)}  # B版：大きく「す・き」と動く口の出だしを字幕に合わせる
+# エンディングはグロックで動かした動画を頭から使う（切り替えの途中から動き出す）
+for _c, _s, _m in CUTS:
+    if _c in ("C58", "C59", "C60", "C61"):
+        MOVIE[_c] = (os.path.join(LONG, "movies", _c + "_grok.mp4"), 0.5, _s)
 starts = [c[1] for c in CUTS]
 T = []   # i番目とi+1番目のあいだの切り替え時間
 for i in range(len(CUTS) - 1):
@@ -147,7 +151,7 @@ for i, (name, s, mv) in enumerate(CUTS):
         v0 = vt - (at_ - a)          # 区間の頭に当たる動画内の秒
         hold = max(0.0, -v0)         # 足りない分は最初のコマで止めて待つ
         nn = max(n - 1, 1)
-        vf = (f"scale=3928:2160,crop=3840:2160,fps={FPS},"
+        vf = (f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,fps={FPS},"
               f"tpad=start_duration={hold:.3f}:start_mode=clone,"
               f"zoompan=z='1+0.06*on/{nn}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps={FPS},"
               f"format=yuv420p")
@@ -223,7 +227,7 @@ put(faded(train[:int(tlen * SR)], 1.5, 2.5), s10, 0.4)
 park = load(os.path.join(AUD, "se_park.mp3"))
 while len(park) / SR < 40:   # 短ければ1秒重ねてつなぐ
     o = SR; park = np.concatenate([park[:-o], park[-o:] * np.linspace(1, 0, o) + park[:o] * np.linspace(0, 1, o), park[o:]])
-p0 = after(78) + 2.2
+p0 = after(78) + 1.0
 plen = min(len(park) / SR, END - p0)
 put(faded(park[:int(plen * SR)], 1.5, 3.0), p0, 0.35)
 wav = os.path.join(WD, "mix.wav")
