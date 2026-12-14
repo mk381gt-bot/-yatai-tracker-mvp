@@ -1,0 +1,17 @@
+{
+  "source": "ref.mp4",
+  "fps": 30,
+  "size": [1080, 1920],
+  "elements": [
+    {"id": "title", "role": "タイトル帯",
+     "keyframes": [
+       {"t": 0.0, "x": 540, "y": 400, "scale": 0.6, "opacity": 0, "easing": "overshoot", "color": "#FFFFFF"},
+       {"t": 0.4, "x": 540, "y": 400, "scale": 1.0, "opacity": 1, "easing": "linear"}
+     ]},
+    {"id": "card1", "role": "場面枠",
+     "keyframes": [
+       {"t": 1.0, "x": 1300, "y": 960, "easing": "ease-out"},
+       {"t": 1.5, "x": 540, "y": 960, "easing": "linear"}
+     ]}
+  ]
+}

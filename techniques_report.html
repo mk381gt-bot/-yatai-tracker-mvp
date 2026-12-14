@@ -1,0 +1,105 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>techniques 取り込みレポート</title><style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:12px;line-height:1.55;color:#1a1a1a;background:#fafafa}
+h1{font-size:1.25rem;margin:.2em 0}h2{font-size:1.08rem;margin:1.6em 0 .4em;border-left:4px solid #2563eb;padding-left:8px}
+p.note{font-size:.88rem;color:#444}.sum{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sum div{background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px 10px;font-size:.9rem}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;background:#fff;font-size:.84rem}
+th,td{border:1px solid #ddd;padding:6px;vertical-align:top;text-align:left}th{background:#eef2ff;position:sticky;top:0}
+td:first-child{white-space:nowrap;font-weight:600}code{font-size:.78rem;background:#f1f5f9;padding:1px 3px;border-radius:3px;display:inline-block;margin:1px 0;word-break:break-all}
+.tag{font-size:.72rem;border-radius:4px;padding:1px 5px;color:#fff;white-space:nowrap}.ex1{background:#6b7280}.ex2{background:#dc2626}.ex3{background:#d97706}
+</style></head><body>
+<h1>AI動画テクニックDB 取り込みレポート</h1>
+<p class="note">元データ：techniques.csv（@videoai_otaku の投稿から57件。Google Drive「videoai_otaku_techniques_DB_20261214」をCSVで保存したもの）。作成日：2026-12-14。入れた先：Claude Code 用の CLAUDE.md / .claude/commands/ / scripts/。</p>
+<div class="sum"><div>採用 <b>36</b></div><div>除外 <b>21</b></div><div>未検証 <b>14</b>項目</div></div>
+<h2>1. 採用したIDと入れたファイル</h2><div class=wrap><table><tr><th>ID</th><th>テクニック</th><th>入れたファイル</th></tr>
+<tr><td>VT001</td><td>参考動画をRemotionで完コピさせる（短い指示＋比較修正）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/clone-motion.md</code><br><code>scripts/extract_frames.sh</code><br><code>scripts/side_by_side.sh</code></td></tr>
+<tr><td>VT002</td><td>参考映像を見る4つの視点（形／質感／文字の時間差／加速と減速）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/diff-motion.md</code><br><code>scripts/side_by_side.sh</code></td></tr>
+<tr><td>VT003</td><td>演出を要素単位のSVGに変換してOptical Flowまで再現させる<br><small>区分：投稿者の主張</small></td><td><code>.claude/commands/clone-motion.md</code><br><code>.claude/commands/extract-motion.md</code><br><code>scripts/optical_flow.py</code></td></tr>
+<tr><td>VT004</td><td>フレームごとの座標・速度・加速度・色をパラメータ保存させる<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/extract-motion.md</code><br><code>scripts/optical_flow.py</code><br><code>scripts/validate_params.py</code><br><code>scripts/scene_detect.sh</code><br><code>docs/motion-params-schema.md</code></td></tr>
+<tr><td>VT006</td><td>テロップ・アニメをパラメータ化しRemotionコンポーネントにテンプレ化<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/templatize.md</code><br><code>scripts/validate_params.py</code><br><code>templates/remotion/AdTemplate.tsx</code></td></tr>
+<tr><td>VT007</td><td>差し替え4単位（冒頭フック／商品名と見せ方／配色／最後の一言）で広告をA/B量産<br><small>区分：投稿者の主張</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/render-variants.md</code><br><code>scripts/render_variants.mjs</code><br><code>templates/remotion/variants.example.json</code></td></tr>
+<tr><td>VT008</td><td>AI動画をレイヤー分解→SVG→Remotionで差し替え・編集可能にする<br><small>区分：投稿者の主張</small></td><td><code>.claude/commands/clone-motion.md</code><br><code>.claude/commands/templatize.md</code></td></tr>
+<tr><td>VT009</td><td>参考動画を渡して演出を学ばせ、テンプレに溜める（ナレッジ蓄積）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/clone-motion.md</code></td></tr>
+<tr><td>VT011</td><td>背景アニメ・画像モーションをフレームで時間軸に沿って見せ、プログラム化する<br><small>区分：投稿者の主張</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/clone-motion.md</code><br><code>scripts/extract_frames.sh</code></td></tr>
+<tr><td>VT012</td><td>Remotion環境の準備コマンド（記事掲載の5行）<br><small>区分：事実</small></td><td><code>.claude/commands/setup-remotion.md</code></td></tr>
+<tr><td>VT013</td><td>書き出したMP4の確認6項目<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/check-export.md</code><br><code>scripts/check_export.sh</code></td></tr>
+<tr><td>VT014</td><td>競合動画を文字起こし→シーン分割→感情曲線で分析<br><small>区分：投稿者の主張</small></td><td><code>.claude/commands/analyze-video-script.md</code><br><code>scripts/scene_detect.sh</code></td></tr>
+<tr><td>VT020</td><td>縦型切り抜き（複数人を縦にリフレーム＋上下2段＋話者別テロップ）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/vertical-layout.md</code></td></tr>
+<tr><td>VT021</td><td>演出付き切り抜き（上段:配信全体／下段:話者アップ＋盛り上がり検出）<br><small>区分：事実</small></td><td><code>.claude/commands/vertical-layout.md</code></td></tr>
+<tr><td>VT022</td><td>スカッと動画の3段階制作：短い見本→台本→完成（確認ゲート付き）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/story-video-gated.md</code></td></tr>
+<tr><td>VT023</td><td>スカッと動画 SKILL.md（公開されたスキル本文）<br><small>区分：事実</small></td><td><code>.claude/commands/story-video-gated.md</code></td></tr>
+<tr><td>VT024</td><td>台本の3つの問いチェック（何をされた／何で逆転／どう解決）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/story-script-check.md</code></td></tr>
+<tr><td>VT025</td><td>修正指示の言い方：対象＋望む状態を短く伝える<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/diff-motion.md</code><br><code>.claude/commands/apply-fixes.md</code></td></tr>
+<tr><td>VT026</td><td>声を先に生成し、発話長から字幕・場面長を決める（末尾無音の二重加算を避ける）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/story-video-gated.md</code><br><code>scripts/audio_durations.sh</code></td></tr>
+<tr><td>VT027</td><td>『見た』と言うための確認ルール（目視／聴取の範囲を報告）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/check-export.md</code><br><code>scripts/check_export.sh</code></td></tr>
+<tr><td>VT028</td><td>確認済み台本だけ差し替えて量産（パラメータ使い回し）<br><small>区分：投稿者の主張</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/render-variants.md</code><br><code>.claude/commands/story-video-gated.md</code><br><code>scripts/render_variants.mjs</code></td></tr>
+<tr><td>VT029</td><td>スカッと系再現プロンプト（アニメ・テロップ設計のYAML風指定）<br><small>区分：事実</small></td><td><code>.claude/commands/story-video-gated.md</code></td></tr>
+<tr><td>VT030</td><td>スカッと動画の頼み方Tier表（具体的な技法で頼む）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/story-script-check.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT034</td><td>『いい感じに』ではなく、専門用語・技法名で頼む（シリーズ共通パターン）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT036</td><td>文字が動く演出20選で頼む（ブラーイン／カウントアップ／打ち消し線）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT037</td><td>トランジション20選で頼む（クロスフェード／暗転／マッチカット／クロスディゾルブ）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code><br><code>scripts/transition.sh</code></td></tr>
+<tr><td>VT039</td><td>AI動画編集の頼み方Tier表（0.5秒以上の無音を自動カットなど）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code><br><code>scripts/cut_silence.sh</code></td></tr>
+<tr><td>VT040</td><td>音の整え方で頼む（ノイズ除去／ディエッサー／コンプレッサー）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code><br><code>scripts/audio_clean.sh</code></td></tr>
+<tr><td>VT041</td><td>広告・リールの冒頭フック12選で頼む<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>.claude/commands/render-variants.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT042</td><td>縦型ショートの画面レイアウト16選で頼む（上下分割／セーフゾーン／自動リフレーム）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>.claude/commands/vertical-layout.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT047</td><td>AIエージェント設計パターン12選（他アカウント投稿の引用）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT050</td><td>Live2D用語で動かす指示（ワープデフォーマ／物理演算／クリッピングマスク）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT051</td><td>VTuberっぽい表情・仕草16選で頼む（照れ／うなずき／呼吸）<br><small>区分：事実</small></td><td><code>.claude/commands/refine-request.md</code><br><code>docs/vocab.md</code></td></tr>
+<tr><td>VT052</td><td>動画制作PCの診断・最適化プロンプト（読み取り専用で診断→承認後に実行）<br><small>区分：事実</small></td><td><code>CLAUDE.md</code><br><code>.claude/commands/diagnose-pc.md</code></td></tr>
+<tr><td>VT053</td><td>『AIに全部任せない』判断（AIに向かない部分を見極める）<br><small>区分：投稿者の主張</small></td><td><code>CLAUDE.md</code></td></tr>
+<tr><td>VT054</td><td>役割分担：作業はAI、判断・承認は人<br><small>区分：投稿者の主張</small></td><td><code>CLAUDE.md</code></td></tr>
+</table></div>
+<h2>2. 除外したIDと理由</h2><p class=note>灰＝動画AI専用　赤＝⚠（宣伝・誇張の疑い）　橙＝中身が元データに無い</p><div class=wrap><table><tr><th>ID</th><th>テクニック</th><th>理由</th></tr>
+<tr><td>VT005</td><td>動画をシーン構造化＋ラベル付けしてトークン消費を減らす</td><td><span class='tag ex2'>⚠</span> 備考に⚠（「消費が100倍少なくなる」に根拠なし）。「保存済みの構造を先に読む」考え方は、VT004・VT006 から別にCLAUDE.mdへ入れた</td></tr>
+<tr><td>VT010</td><td>伸びている動画をPremiere/AEテンプレに落とし込む合わせ技</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（Premiere/AEのテンプレ。⚠ではないが、動くかを投稿から確かめられない）</td></tr>
+<tr><td>VT015</td><td>伸びてる動画広告を投入して再現・解析する（詳細は画像内）</td><td><span class='tag ex3'>中身なし</span> 手順の本体（プロンプト）が画像・リンク先にしかなく、元データに無い</td></tr>
+<tr><td>VT016</td><td>高品質な広告：Codexに参考広告を渡す（詳細は引用先）</td><td><span class='tag ex3'>中身なし</span> ②以降の手順が元データに無い</td></tr>
+<tr><td>VT017</td><td>軽量プロンプトで近いものを作る（Astra容量が厳しい人向け・詳細は添付内）</td><td><span class='tag ex3'>中身なし</span> プロンプト本体が添付にしかなく、元データに無い</td></tr>
+<tr><td>VT018</td><td>他モデルでも同じ仕組みで再現可能（投稿者コメント）</td><td><span class='tag ex3'>中身なし</span> 返信コメントだけで手順も検証データも無い（投稿者の主張）</td></tr>
+<tr><td>VT019</td><td>シンプル切り抜き（長尺→バズりそうな場面を1分縦型＋テロップ）</td><td><span class='tag ex2'>⚠</span> 備考に⚠（「人間の勝ち目ない」「30本以上」など誇張の疑い）。縦型の手順はVT020・VT021から入れた</td></tr>
+<tr><td>VT031</td><td>スカッと動画をうまく作る方法20選（画像）</td><td><span class='tag ex3'>中身なし</span> 20枚の画像の中身が元データに無い</td></tr>
+<tr><td>VT032</td><td>Opus5.5でスカッと動画：指示の工夫（詳細は引用先）</td><td><span class='tag ex3'>中身なし</span> 指示の本体が引用先にしかない。性能の話も投稿者の主張</td></tr>
+<tr><td>VT033</td><td>Claudeに元ネタ探しから編集まで任せる</td><td><span class='tag ex3'>中身なし</span> 手順が引用先・画像にしかない（投稿者の主張）</td></tr>
+<tr><td>VT035</td><td>UIアニメ20選で頼む（ボタンプレス／スケルトン／共有要素の拡大 など）</td><td><span class='tag ex2'>⚠</span> 備考に⚠（「1日10本以上安定」に根拠なし）。UIアニメ用語は辞書に入れていない</td></tr>
+<tr><td>VT038</td><td>カット編集の技法名で頼む（ジャンプカット／Jカット／カットアウェイ）</td><td><span class='tag ex2'>⚠</span> 備考に⚠（「外注が要らなくなった」）。ジャンプ／J／カットアウェイは辞書に入れていない（無音カットはVT039から）</td></tr>
+<tr><td>VT043</td><td>広告動画の商品撮影・CM演出名で頼む（ヒーローショットなど）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（映像生成に向けた撮影用語）</td></tr>
+<tr><td>VT044</td><td>光の当て方16選で頼む（サイド光／リムライト／ゴールデンアワー）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（光の表現は画像・動画生成モデル側の作業）</td></tr>
+<tr><td>VT045</td><td>カメラワーク24選（動きで選ぶ）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（カメラワーク。一覧の中身は元データに無い）</td></tr>
+<tr><td>VT046</td><td>AI動画をスマホ撮影風にする指示20選（画像）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（スマホ撮影風の質感。中身は画像内で元データに無い）</td></tr>
+<tr><td>VT048</td><td>AIエージェントに動画広告を作らせるリポジトリ20選（画像）</td><td><span class='tag ex3'>中身なし</span> リポジトリ名が画像にしかなく、安全性を評価できない</td></tr>
+<tr><td>VT049</td><td>立ち絵1枚をパーツ別レイヤーに分割し、Live2D的に動かす（場所ごとに頼む）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用（立ち絵のパーツ分けは画像生成モデルが必要）</td></tr>
+<tr><td>VT055</td><td>スカッと動画制作エージェント：通しで制作（話選択→台本OK→絵・声・字幕・書き出し）</td><td><span class='tag ex1'>動画AI専用</span> 汎用化できるか＝動画AI専用／備考に⚠（販促・「1本100円」「数万再生安定」などの誇張の疑い）</td></tr>
+<tr><td>VT056</td><td>番号付き修正文のコピー／声だけで読み合わせ／感情曲線（制作ボード機能）</td><td><span class='tag ex2'>⚠</span> 備考に⚠（有料アプリの販促記事に出てくる機能）。番号付き修正はVT025から別に入れた</td></tr>
+<tr><td>VT057</td><td>伸びた型を別の舞台に差し替えて増殖／参考URLから型判別・企画出し／見た目6型</td><td><span class='tag ex2'>⚠</span> 備考に⚠（有料アプリの販促記事に出てくる機能）</td></tr>
+</table></div>
+<h2>3. 未検証のもの</h2><div class=wrap><table><tr><th>項目</th><th>理由・状況</th><th>ID</th></tr>
+<tr><td style='white-space:normal'>「Codexでの使い方」列（全57件）</td><td>私はClaude Codeで、Codexでは動かしていない。AGENTS.md・prompts/ は作っていない</td><td>全件</td></tr>
+<tr><td style='white-space:normal'>参考動画の再現の質（どこまで似るか）</td><td>モデルの見る力しだい。比較の道具（フレーム抽出・横並べ）だけ確認済み</td><td>VT001, VT003, VT008, VT009, VT011</td></tr>
+<tr><td style='white-space:normal'>画像から読み取る座標・速度の精度</td><td>形式チェックは確認済み。数値の正しさは動画ごとに目視が要る</td><td>VT004</td></tr>
+<tr><td style='white-space:normal'>optical_flow.py の動き量</td><td>方向は合った。量は誤差あり（テストで、期待 約4.4px/フレームに対し 2.3〜4.1）。目安として使う</td><td>VT003, VT004</td></tr>
+<tr><td style='white-space:normal'>文字起こし</td><td>このPCに whisper 等が無い。インストールは未承認</td><td>VT014</td></tr>
+<tr><td style='white-space:normal'>自動リフレーム・話者の判定・顔追従</td><td>このPCに顔検出ライブラリが無い</td><td>VT020, VT021, VT042</td></tr>
+<tr><td style='white-space:normal'>縦型のセーフゾーン寸法</td><td>各サービスの公式ガイドを確かめていない</td><td>VT042</td></tr>
+<tr><td style='white-space:normal'>画像生成・音声合成</td><td>このPCのツールだけではできない。ElevenLabsは接続されているが、クレジットを消費するので使っていない</td><td>VT022, VT023</td></tr>
+<tr><td style='white-space:normal'>VT023のSKILL.md全文、VT029のYAML全体</td><td>元データに全文が無いので写していない</td><td>VT023, VT029</td></tr>
+<tr><td style='white-space:normal'>audio_clean.sh の効き目</td><td>処理が通ることと音量の数値は確認した（-22.2→-12.7 LUFS、目標-14。1回処理なので目標とずれる）。聴いて良くなったかは未確認</td><td>VT040</td></tr>
+<tr><td style='white-space:normal'>Remotion Studio（npm run dev）</td><td>ブラウザの画面が要る。書き出し（render）は確認済み</td><td>VT012</td></tr>
+<tr><td style='white-space:normal'>PC診断のMac/Windows用コマンド</td><td>このPCはLinux。Linux用のコマンドだけ確認した</td><td>VT052</td></tr>
+<tr><td style='white-space:normal'>辞書で「未」と付けた用語の実装</td><td>カウントアップ・打ち消し線・マッチカット・上下分割・Live2D系の動きなど</td><td>VT036, VT037, VT042, VT050, VT051</td></tr>
+<tr><td style='white-space:normal'>効果の主張（当たりが見つかる・離脱が減る・役割分担がうまくいく）</td><td>投稿者の主張。方針や選択肢として入れただけで、効果は測っていない</td><td>VT007, VT041, VT053, VT054</td></tr>
+</table></div>
+<h2>参考：このPCで動作を確かめたもの</h2><p class=note>ffmpeg 6.1 で作ったテスト動画・音声と、Remotion で実際に書き出した動画で確認した。</p><div class=wrap><table><tr><th>対象</th><th>結果</th><th>ID</th></tr>
+<tr><td style='white-space:normal'><code>scripts/extract_frames.sh</code></td><td>4秒の動画から5fpsで20枚と、時刻つきの index.csv ができた</td><td>VT001, VT011</td></tr>
+<tr><td style='white-space:normal'><code>scripts/side_by_side.sh</code></td><td>比較動画と、指定した秒の比較画像ができた</td><td>VT002</td></tr>
+<tr><td style='white-space:normal'><code>scripts/check_export.sh</code></td><td>9:16・音声あり→OK（終了コード0）、16:9・音声なし→NG（1）。Remotionで書き出した動画でも通った（途中で見つけた不具合は修正済み）</td><td>VT013, VT027</td></tr>
+<tr><td style='white-space:normal'><code>scripts/cut_silence.sh</code></td><td>1秒の無音を入れた4.0秒の動画→3.2秒（前後0.1秒の余白を残した計算どおり）（不具合を修正済み）</td><td>VT039</td></tr>
+<tr><td style='white-space:normal'><code>scripts/audio_durations.sh</code></td><td>末尾に0.5秒の無音がある1.7秒の音声を、発話1.2秒＋間0.1秒＝39フレーム(30fps)と計算した（不具合を修正済み）</td><td>VT026</td></tr>
+<tr><td style='white-space:normal'><code>scripts/audio_clean.sh</code></td><td>4段の処理が通り、ラウドネスの数値が出た</td><td>VT040</td></tr>
+<tr><td style='white-space:normal'><code>scripts/transition.sh</code></td><td>2.0秒＋2.0秒を暗転0.5秒でつないで3.5秒になった</td><td>VT037</td></tr>
+<tr><td style='white-space:normal'><code>scripts/scene_detect.sh</code></td><td>赤→青の2場面の動画で、2.0秒の切れ目を検出した</td><td>VT004, VT014</td></tr>
+<tr><td style='white-space:normal'><code>scripts/validate_params.py</code></td><td>見本はOK。順序違いと不正なイージング名を入れた見本は、2件の誤りとして検出した</td><td>VT004, VT006</td></tr>
+<tr><td style='white-space:normal'><code>scripts/render_variants.mjs ＋ templates/remotion/AdTemplate.tsx</code></td><td>Remotion 4.0.550 で2案（540x960）を書き出した。同じ時刻のフレームを見て、文字と色が案どおりに変わったことを確かめた</td><td>VT006, VT007, VT028</td></tr>
+<tr><td style='white-space:normal'>Remotionの準備（記事の手順）</td><td>create-video・skills add・render が動いた。Remotionは「3人までのチームは無料」と表示される（会社で使うならライセンスの確認が要る）</td><td>VT012</td></tr>
+<tr><td style='white-space:normal'>PC診断の読み取りコマンド（Linux）</td><td>free・df・ps が動いた</td><td>VT052</td></tr>
+</table></div>
+<h2>モデル名・主張の扱い</h2><p class=note>GPT-6 Astra・Gemini 4 Neon・Nano Banana 3 は、存在を確かめられないので使っていない。「動画を見る」作業は、ffmpegでフレームを抜き出して Claude Code のモデルが画像を読む形に置き換えた。区分が「投稿者の主張」の数字（100倍・1日10本・数万再生など）は事実として扱っていない。</p></body></html>
