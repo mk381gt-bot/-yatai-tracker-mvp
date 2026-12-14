@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // variants.json の各案を Remotion で順に書き出す（元ID: VT007, VT028）
 // 使い方（Remotionプロジェクトのフォルダで）:
-//   node <このリポジトリ>/scripts/render_variants.mjs <compositionId> <variants.json> [出力先=out/variants]
+//   node <video-productionフォルダ>/scripts/render_variants.mjs <compositionId> <variants.json> [出力先=out/variants]
 // variants.json の形: [{"name":"A","props":{"hook":"...","productVisual":"...","colorTheme":"...","closingLine":"..."}}, ...]
 // 環境変数 REMOTION_BROWSER にブラウザのパスを入れると --browser-executable に渡す。
 // 最後に一覧HTML（index.html）を作る。公開・投稿はしない。

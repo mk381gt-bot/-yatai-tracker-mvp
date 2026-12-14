@@ -16,7 +16,7 @@ argument-hint: <compositionId> <variants.json>
 ## 手順
 1. variants.json の各案で変えるのは `hook` / `productVisual` / `colorTheme` / `closingLine` だけにする（台本の差し替えなら `script` だけ。VT028）。
 2. フックは `docs/vocab.md` の冒頭フック（手元を先に見せる／呼びかけ／結末を匂わせる）から選び、`hook_type` を書いておく。
-3. Remotionプロジェクトのフォルダで `node <このリポジトリ>/scripts/render_variants.mjs <id> variants.json` を実行する。ブラウザが見つからないときは、環境変数 `REMOTION_BROWSER` にパスを入れる。
+3. Remotionプロジェクトのフォルダで `node <video-productionフォルダ>/scripts/render_variants.mjs <id> variants.json` を実行する。ブラウザが見つからないときは、環境変数 `REMOTION_BROWSER` にパスを入れる。
 4. `out/variants/index.html` を開いて並べて見る。
 
 ## 確認方法
