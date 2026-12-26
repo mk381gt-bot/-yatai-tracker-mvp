@@ -1,0 +1,6 @@
+.venv/
+.dl/
+fonts/
+out*/
+*.mp4
+__pycache__/
