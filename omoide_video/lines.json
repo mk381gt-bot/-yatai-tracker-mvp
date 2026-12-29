@@ -1,0 +1,718 @@
+{
+ "long": [
+  {
+   "text": "楽しい瞬間に、なぜ人はカメラを向けるのでしょう。",
+   "file": "vo/long/01.mp3",
+   "dur": 3.970612,
+   "chapter_start": true
+  },
+  {
+   "text": "目の前に、いちばん美しい時間があるのに。",
+   "file": "vo/long/02.mp3",
+   "dur": 3.63102,
+   "chapter_start": false
+  },
+  {
+   "text": "今を味わえばいいのに、残そうとする。",
+   "file": "vo/long/03.mp3",
+   "dur": 3.082449,
+   "chapter_start": false
+  },
+  {
+   "text": "まるで、いつか失うことを、はじめから知っているかのように。",
+   "file": "vo/long/04.mp3",
+   "dur": 4.519184,
+   "chapter_start": false
+  },
+  {
+   "text": "二千四百年ほど前の墓から、小さな金の板が見つかっています。",
+   "file": "vo/long/05.mp3",
+   "dur": 4.91102,
+   "chapter_start": false
+  },
+  {
+   "text": "場所は、いまの南イタリア。当時はギリシャの人々が暮らす町でした。",
+   "file": "vo/long/06.mp3",
+   "dur": 5.955918,
+   "chapter_start": false
+  },
+  {
+   "text": "手のひらに収まるほどの、薄い金の板。",
+   "file": "vo/long/07.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "そこに細かく刻まれていたのは、死者への道案内でした。",
+   "file": "vo/long/08.mp3",
+   "dur": 4.362449,
+   "chapter_start": false
+  },
+  {
+   "text": "死んだあと、どの道を行き、どの水を飲めばいいのか。",
+   "file": "vo/long/09.mp3",
+   "dur": 5.067755,
+   "chapter_start": false
+  },
+  {
+   "text": "そして、そこで何を守れと書かれていたのか。",
+   "file": "vo/long/10.mp3",
+   "dur": 3.970612,
+   "chapter_start": false
+  },
+  {
+   "text": "それは、お金でも、名誉でもありません。",
+   "file": "vo/long/11.mp3",
+   "dur": 3.395918,
+   "chapter_start": false
+  },
+  {
+   "text": "記憶、でした。",
+   "file": "vo/long/12.mp3",
+   "dur": 1.959184,
+   "chapter_start": false
+  },
+  {
+   "text": "金の板の話に入る前に、少しだけ、私たちの話をさせてください。",
+   "file": "vo/long/13.mp3",
+   "dur": 5.485714,
+   "chapter_start": true
+  },
+  {
+   "text": "もし明日の朝、すべての思い出が消えていたら。",
+   "file": "vo/long/14.mp3",
+   "dur": 4.04898,
+   "chapter_start": false
+  },
+  {
+   "text": "鏡に映るその人を、あなたは「自分だ」と言えるでしょうか。",
+   "file": "vo/long/15.mp3",
+   "dur": 5.146122,
+   "chapter_start": false
+  },
+  {
+   "text": "名前も、顔も、体も同じ。",
+   "file": "vo/long/16.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "それでも、何かが決定的に足りない。",
+   "file": "vo/long/17.mp3",
+   "dur": 3.239184,
+   "chapter_start": false
+  },
+  {
+   "text": "思い出とは、自分が自分であるための、糸のようなものかもしれません。",
+   "file": "vo/long/18.mp3",
+   "dur": 5.146122,
+   "chapter_start": false
+  },
+  {
+   "text": "心理学には、懐かしさについての研究があります。",
+   "file": "vo/long/19.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "昔を懐かしむと、人とのつながりを感じ、人生には意味があると感じやすくなる。",
+   "file": "vo/long/20.mp3",
+   "dur": 6.269388,
+   "chapter_start": false
+  },
+  {
+   "text": "そんな結果が報告されています。",
+   "file": "vo/long/21.mp3",
+   "dur": 2.272653,
+   "chapter_start": false
+  },
+  {
+   "text": "心細い夜に古い写真を開くのは、後ろ向きだからではない。",
+   "file": "vo/long/22.mp3",
+   "dur": 4.832653,
+   "chapter_start": false
+  },
+  {
+   "text": "自分を、つなぎ直しているのかもしれません。",
+   "file": "vo/long/23.mp3",
+   "dur": 3.160816,
+   "chapter_start": false
+  },
+  {
+   "text": "ただ、思い出には不思議な性質があります。",
+   "file": "vo/long/24.mp3",
+   "dur": 3.709388,
+   "chapter_start": false
+  },
+  {
+   "text": "思い出すたびに、少しずつ形が変わることがあるのです。",
+   "file": "vo/long/25.mp3",
+   "dur": 4.127347,
+   "chapter_start": false
+  },
+  {
+   "text": "あの日の空は、本当にあんなに青かったでしょうか。",
+   "file": "vo/long/26.mp3",
+   "dur": 3.866122,
+   "chapter_start": false
+  },
+  {
+   "text": "正確な記録がほしいだけなら、写真で足りるはずです。",
+   "file": "vo/long/27.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "けれど私たちが抱きしめているのは、記録ではありません。",
+   "file": "vo/long/28.mp3",
+   "dur": 4.205714,
+   "chapter_start": false
+  },
+  {
+   "text": "あのとき、たしかに心が動いた。その手ざわりのほうです。",
+   "file": "vo/long/29.mp3",
+   "dur": 4.989388,
+   "chapter_start": false
+  },
+  {
+   "text": "では、その手ざわりは、体がなくなったあと、どこへ行くのでしょう。",
+   "file": "vo/long/30.mp3",
+   "dur": 4.989388,
+   "chapter_start": false
+  },
+  {
+   "text": "金の板は、死者にこう語りかけます。",
+   "file": "vo/long/31.mp3",
+   "dur": 3.160816,
+   "chapter_start": true
+  },
+  {
+   "text": "あなたは、やがて一つの泉を見つける。",
+   "file": "vo/long/32.mp3",
+   "dur": 3.474286,
+   "chapter_start": false
+  },
+  {
+   "text": "そばには、白く輝く糸杉が立っている。",
+   "file": "vo/long/33.mp3",
+   "dur": 3.395918,
+   "chapter_start": false
+  },
+  {
+   "text": "その泉には、決して近づいてはいけない。",
+   "file": "vo/long/34.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "その先に、冷たい水の流れる場所がある。",
+   "file": "vo/long/35.mp3",
+   "dur": 3.474286,
+   "chapter_start": false
+  },
+  {
+   "text": "記憶の女神、ムネモシュネの湖から流れ出る水だ。",
+   "file": "vo/long/36.mp3",
+   "dur": 4.362449,
+   "chapter_start": false
+  },
+  {
+   "text": "番人に問われたら、こう答えなさい。",
+   "file": "vo/long/37.mp3",
+   "dur": 2.690612,
+   "chapter_start": false
+  },
+  {
+   "text": "私は、大地と、星きらめく天の子です、と。",
+   "file": "vo/long/38.mp3",
+   "dur": 4.205714,
+   "chapter_start": false
+  },
+  {
+   "text": "なぜ、最初の泉に近づいてはいけないのか。",
+   "file": "vo/long/39.mp3",
+   "dur": 3.474286,
+   "chapter_start": false
+  },
+  {
+   "text": "板は、その理由を語りません。",
+   "file": "vo/long/40.mp3",
+   "dur": 2.507755,
+   "chapter_start": false
+  },
+  {
+   "text": "ただ、ギリシャには、忘却の水の言い伝えがありました。",
+   "file": "vo/long/41.mp3",
+   "dur": 4.127347,
+   "chapter_start": false
+  },
+  {
+   "text": "哲学者プラトンは、こんな物語を書いています。",
+   "file": "vo/long/42.mp3",
+   "dur": 3.552653,
+   "chapter_start": false
+  },
+  {
+   "text": "生まれ変わる前の魂は、忘却の野原を歩き、川の水を飲む。",
+   "file": "vo/long/43.mp3",
+   "dur": 5.485714,
+   "chapter_start": false
+  },
+  {
+   "text": "そして、すべてを忘れて、新しい命へ向かう。",
+   "file": "vo/long/44.mp3",
+   "dur": 4.362449,
+   "chapter_start": false
+  },
+  {
+   "text": "よく似た話が、遠く離れた中国にもあります。",
+   "file": "vo/long/45.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "あの世で、孟婆という老婆が、一杯のスープを差し出す。",
+   "file": "vo/long/46.mp3",
+   "dur": 4.440816,
+   "chapter_start": false
+  },
+  {
+   "text": "飲めば、前の人生をすべて忘れてしまう。",
+   "file": "vo/long/47.mp3",
+   "dur": 3.552653,
+   "chapter_start": false
+  },
+  {
+   "text": "海も言葉も隔てた場所で、人は同じことを想像しました。",
+   "file": "vo/long/48.mp3",
+   "dur": 4.754286,
+   "chapter_start": false
+  },
+  {
+   "text": "死とは、忘れることなのだと。",
+   "file": "vo/long/49.mp3",
+   "dur": 2.586122,
+   "chapter_start": false
+  },
+  {
+   "text": "だからこそ、金の板を握って眠った人は、願ったのでしょう。",
+   "file": "vo/long/50.mp3",
+   "dur": 4.597551,
+   "chapter_start": false
+  },
+  {
+   "text": "どうか私に、覚えていさせてください、と。",
+   "file": "vo/long/51.mp3",
+   "dur": 3.866122,
+   "chapter_start": false
+  },
+  {
+   "text": "ここで、一つ疑問が浮かびます。",
+   "file": "vo/long/52.mp3",
+   "dur": 2.690612,
+   "chapter_start": true
+  },
+  {
+   "text": "それほど思い出が大切なら、なぜ魂は忘れなければならないのでしょう。",
+   "file": "vo/long/53.mp3",
+   "dur": 5.485714,
+   "chapter_start": false
+  },
+  {
+   "text": "忘れることは、罰なのでしょうか。",
+   "file": "vo/long/54.mp3",
+   "dur": 2.847347,
+   "chapter_start": false
+  },
+  {
+   "text": "もし、すべてを覚えたまま生まれてきたら。",
+   "file": "vo/long/55.mp3",
+   "dur": 3.160816,
+   "chapter_start": false
+  },
+  {
+   "text": "初めて見る海は、もう初めてではありません。",
+   "file": "vo/long/56.mp3",
+   "dur": 3.474286,
+   "chapter_start": false
+  },
+  {
+   "text": "初めて好きになる人も、何百回目かの恋になる。",
+   "file": "vo/long/57.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "別れの痛みも、すべて抱えたまま、また歩き出すことになる。",
+   "file": "vo/long/58.mp3",
+   "dur": 4.91102,
+   "chapter_start": false
+  },
+  {
+   "text": "そう考えると、忘却の水は、少し違って見えてきます。",
+   "file": "vo/long/59.mp3",
+   "dur": 4.519184,
+   "chapter_start": false
+  },
+  {
+   "text": "あれは罰ではなく、贈り物だったのかもしれない。",
+   "file": "vo/long/60.mp3",
+   "dur": 3.866122,
+   "chapter_start": false
+  },
+  {
+   "text": "もう一度、世界に驚くための。",
+   "file": "vo/long/61.mp3",
+   "dur": 2.586122,
+   "chapter_start": false
+  },
+  {
+   "text": "そして、プラトンの物語には、見逃せない一節があります。",
+   "file": "vo/long/62.mp3",
+   "dur": 4.519184,
+   "chapter_start": false
+  },
+  {
+   "text": "水は、誰もが決まった量を飲まなければならない。",
+   "file": "vo/long/63.mp3",
+   "dur": 3.63102,
+   "chapter_start": false
+  },
+  {
+   "text": "けれど、考えの足りない者は、それ以上に飲んでしまう。",
+   "file": "vo/long/64.mp3",
+   "dur": 4.284082,
+   "chapter_start": false
+  },
+  {
+   "text": "では、飲みすぎなかった魂は、どうなるのでしょう。",
+   "file": "vo/long/65.mp3",
+   "dur": 3.709388,
+   "chapter_start": false
+  },
+  {
+   "text": "ここから先は、私の想像です。",
+   "file": "vo/long/66.mp3",
+   "dur": 2.76898,
+   "chapter_start": false
+  },
+  {
+   "text": "初めて来た場所なのに、なぜか懐かしい。",
+   "file": "vo/long/67.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "初めて会った人なのに、ずっと前から知っている気がする。",
+   "file": "vo/long/68.mp3",
+   "dur": 4.205714,
+   "chapter_start": false
+  },
+  {
+   "text": "あの感覚は、ほんの少しの、飲み残しなのかもしれません。",
+   "file": "vo/long/69.mp3",
+   "dur": 4.440816,
+   "chapter_start": false
+  },
+  {
+   "text": "人は最後に、すべてを置いていきます。",
+   "file": "vo/long/70.mp3",
+   "dur": 3.082449,
+   "chapter_start": true
+  },
+  {
+   "text": "お金も、家も、この体も。",
+   "file": "vo/long/71.mp3",
+   "dur": 3.082449,
+   "chapter_start": false
+  },
+  {
+   "text": "それでも、一つだけ持って帰れるとしたら。",
+   "file": "vo/long/72.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "よければ、少しだけ目を閉じてみてください。",
+   "file": "vo/long/73.mp3",
+   "dur": 3.239184,
+   "chapter_start": false
+  },
+  {
+   "text": "あなたが持って帰りたい思い出を、一つだけ、選んでみてください。",
+   "file": "vo/long/74.mp3",
+   "dur": 4.519184,
+   "chapter_start": false
+  },
+  {
+   "pause": 15
+  },
+  {
+   "text": "いま浮かんだのは、大きな成功の日だったでしょうか。",
+   "file": "vo/long/75.mp3",
+   "dur": 3.709388,
+   "chapter_start": false
+  },
+  {
+   "text": "それとも、誰かと食べた、なんでもない夕飯だったでしょうか。",
+   "file": "vo/long/76.mp3",
+   "dur": 4.362449,
+   "chapter_start": false
+  },
+  {
+   "text": "もしかすると、それが、あなたの魂が欲しがっていたものです。",
+   "file": "vo/long/77.mp3",
+   "dur": 4.832653,
+   "chapter_start": false
+  },
+  {
+   "text": "人はなぜ、思い出を欲しがるのか。",
+   "file": "vo/long/78.mp3",
+   "dur": 2.925714,
+   "chapter_start": false
+  },
+  {
+   "text": "いつか忘れてしまうことを、魂が知っているから。",
+   "file": "vo/long/79.mp3",
+   "dur": 3.63102,
+   "chapter_start": false
+  },
+  {
+   "text": "それでも、ここにいたと、言いたいから。",
+   "file": "vo/long/80.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "だから今日も、誰かが、なんでもない夕焼けにカメラを向けます。",
+   "file": "vo/long/81.mp3",
+   "dur": 5.067755,
+   "chapter_start": false
+  },
+  {
+   "text": "その一枚は、未来の自分への、小さな金の板なのかもしれません。",
+   "file": "vo/long/82.mp3",
+   "dur": 5.250612,
+   "chapter_start": false
+  },
+  {
+   "text": "あなたが選んだ思い出を、よければコメントで聞かせてください。",
+   "file": "vo/long/83.mp3",
+   "dur": 4.04898,
+   "chapter_start": false
+  }
+ ],
+ "short1": [
+  {
+   "text": "楽しい瞬間に、なぜ人はカメラを向けるのでしょう。",
+   "file": "vo/short1/01.mp3",
+   "dur": 3.866122,
+   "chapter_start": false
+  },
+  {
+   "text": "二千四百年ほど前の墓から、小さな金の板が見つかっています。",
+   "file": "vo/short1/02.mp3",
+   "dur": 4.91102,
+   "chapter_start": false
+  },
+  {
+   "text": "刻まれていたのは、死者への道案内。",
+   "file": "vo/short1/03.mp3",
+   "dur": 3.239184,
+   "chapter_start": false
+  },
+  {
+   "text": "最初の泉に、近づいてはいけない。",
+   "file": "vo/short1/04.mp3",
+   "dur": 3.004082,
+   "chapter_start": false
+  },
+  {
+   "text": "記憶の湖から流れる、冷たい水を飲みなさい。",
+   "file": "vo/short1/05.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "死ねば、魂はすべてを忘れてしまう。",
+   "file": "vo/short1/06.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "だから、覚えていることが救いだと信じた人たちがいたのです。",
+   "file": "vo/short1/07.mp3",
+   "dur": 4.519184,
+   "chapter_start": false
+  },
+  {
+   "text": "お金も、家も、体も置いていく。",
+   "file": "vo/short1/08.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "それでも思い出だけは、持って帰れるかもしれない。",
+   "file": "vo/short1/09.mp3",
+   "dur": 3.552653,
+   "chapter_start": false
+  },
+  {
+   "text": "人が思い出を欲しがるのは、いつか忘れてしまうことを、魂が知っているから。",
+   "file": "vo/short1/10.mp3",
+   "dur": 6.112653,
+   "chapter_start": false
+  },
+  {
+   "text": "では、忘れることは罰なのか。続きは、下のリンクから。",
+   "file": "vo/short1/11.mp3",
+   "dur": 4.989388,
+   "chapter_start": false
+  },
+  {
+   "text": "あなたなら、どの思い出を持って帰りますか。",
+   "file": "vo/short1/12.mp3",
+   "dur": 3.082449,
+   "chapter_start": false
+  }
+ ],
+ "short2": [
+  {
+   "text": "初めて来た場所なのに、なぜか懐かしい。",
+   "file": "vo/short2/01.mp3",
+   "dur": 3.317551,
+   "chapter_start": false
+  },
+  {
+   "text": "そんな経験は、ありませんか。",
+   "file": "vo/short2/02.mp3",
+   "dur": 2.429388,
+   "chapter_start": false
+  },
+  {
+   "text": "哲学者プラトンは、こんな物語を書いています。",
+   "file": "vo/short2/03.mp3",
+   "dur": 3.709388,
+   "chapter_start": false
+  },
+  {
+   "text": "生まれ変わる前の魂は、忘却の野原で、川の水を飲む。",
+   "file": "vo/short2/04.mp3",
+   "dur": 4.989388,
+   "chapter_start": false
+  },
+  {
+   "text": "そして、前のことをすべて忘れる。",
+   "file": "vo/short2/05.mp3",
+   "dur": 3.004082,
+   "chapter_start": false
+  },
+  {
+   "text": "けれど、飲む量には決まりがありました。",
+   "file": "vo/short2/06.mp3",
+   "dur": 3.004082,
+   "chapter_start": false
+  },
+  {
+   "text": "考えの足りない者は、決まりより多く飲んでしまう。",
+   "file": "vo/short2/07.mp3",
+   "dur": 3.787755,
+   "chapter_start": false
+  },
+  {
+   "text": "では、飲みすぎなかった魂は、どうなるのか。",
+   "file": "vo/short2/08.mp3",
+   "dur": 3.63102,
+   "chapter_start": false
+  },
+  {
+   "text": "ここからは、私の想像です。",
+   "file": "vo/short2/09.mp3",
+   "dur": 2.429388,
+   "chapter_start": false
+  },
+  {
+   "text": "あの懐かしさは、ほんの少しの、飲み残しなのかもしれません。",
+   "file": "vo/short2/10.mp3",
+   "dur": 4.597551,
+   "chapter_start": false
+  },
+  {
+   "text": "魂はなぜ、忘れなければならないのか。続きは、下のリンクから。",
+   "file": "vo/short2/11.mp3",
+   "dur": 5.877551,
+   "chapter_start": false
+  },
+  {
+   "text": "あなたが懐かしいと感じた場所は、どこですか。",
+   "file": "vo/short2/12.mp3",
+   "dur": 3.63102,
+   "chapter_start": false
+  }
+ ],
+ "short3": [
+  {
+   "text": "人は最後に、すべてを置いていきます。",
+   "file": "vo/short3/01.mp3",
+   "dur": 2.925714,
+   "chapter_start": false
+  },
+  {
+   "text": "お金も、家も、この体も。",
+   "file": "vo/short3/02.mp3",
+   "dur": 3.160816,
+   "chapter_start": false
+  },
+  {
+   "text": "でも、もし思い出を一つだけ、持って帰れるとしたら。",
+   "file": "vo/short3/03.mp3",
+   "dur": 4.205714,
+   "chapter_start": false
+  },
+  {
+   "text": "目を閉じて、三秒だけ、選んでみてください。",
+   "file": "vo/short3/04.mp3",
+   "dur": 3.552653,
+   "chapter_start": false
+  },
+  {
+   "pause": 3
+  },
+  {
+   "text": "いま浮かんだのは、大きな成功の日でしたか。",
+   "file": "vo/short3/05.mp3",
+   "dur": 3.709388,
+   "chapter_start": false
+  },
+  {
+   "text": "それとも、誰かと食べた、なんでもない夕飯でしたか。",
+   "file": "vo/short3/06.mp3",
+   "dur": 4.04898,
+   "chapter_start": false
+  },
+  {
+   "text": "もしかすると、それが、あなたの魂が欲しがっていたものです。",
+   "file": "vo/short3/07.mp3",
+   "dur": 4.754286,
+   "chapter_start": false
+  },
+  {
+   "text": "思い出を欲しがるのは、いつか忘れてしまうことを、魂が知っているから。",
+   "file": "vo/short3/08.mp3",
+   "dur": 5.485714,
+   "chapter_start": false
+  },
+  {
+   "text": "二千四百年前の人も、同じことを願いました。続きは、下のリンクから。",
+   "file": "vo/short3/09.mp3",
+   "dur": 6.269388,
+   "chapter_start": false
+  },
+  {
+   "text": "選んだ思い出を、コメントで聞かせてください。",
+   "file": "vo/short3/10.mp3",
+   "dur": 3.004082,
+   "chapter_start": false
+  }
+ ]
+}
