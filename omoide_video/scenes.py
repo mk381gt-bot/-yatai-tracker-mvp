@@ -164,15 +164,21 @@ def s_lethe(g,x,c,t):  # 41-44 / ショート2
     y0=-330 if not P else -470
     g.pop(x,.4,"忘却の水",0,y0,96 if not P else 110,(214,236,240),out=c[2]-.6);g.pop(x,c[1]+.3,"プラトン『国家』 エルの物語",0,y0+105,40,DIM,out=c[2]-.4,w='B')
     if len(c)>3:g.pop(x,c[3]+.4,"すべてを忘れて、新しい命へ",0,y0,64 if not P else 60,WHITE)
+_im={}
+def still(g,path,a,z,fx=.5,fy=.5):
+    """静止画を画面いっぱいに。z=拡大率、fx,fy=寄る中心(0-1)"""
+    if path not in _im:_im[path]=skia.Image.open(path)
+    im=_im[path];w,h=im.width(),im.height();k=max(g.W/w,g.H/h)*z;W,H=w*k,h*k
+    g.c.drawImageRect(im,skia.Rect.MakeXYWH(g.L-(W-g.W)*fx,g.T-(H-g.H)*fy,W,H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(Alphaf=a))
 def crone(g,x,y,h,a):
     g.glow(x+40,y-h*.55,h*.7,(255,180,110),.22*a);q=skia.Path();q.moveTo(x-h*.34,y);q.cubicTo(x-h*.4,y-h*.5,x-h*.3,y-h*.8,x-h*.02,y-h*.94);q.cubicTo(x+h*.12,y-h,x+h*.24,y-h*.9,x+h*.22,y-h*.74);q.cubicTo(x+h*.2,y-h*.62,x+h*.14,y-h*.62,x+h*.14,y-h*.56);q.cubicTo(x+h*.3,y-h*.5,x+h*.42,y-h*.48,x+h*.5,y-h*.5);q.lineTo(x+h*.5,y-h*.42);q.cubicTo(x+h*.4,y-h*.38,x+h*.26,y-h*.36,x+h*.2,y-h*.34);q.cubicTo(x+h*.26,y-h*.2,x+h*.3,y-h*.1,x+h*.32,y);q.close()
     g.c.drawPath(q,fill((40,28,32),a));g.c.drawPath(q,line((190,130,90),.45*a,3));f=skia.Path();f.addOval(skia.Rect.MakeXYWH(x+h*.06,y-h*.89,h*.15,h*.2));g.c.drawPath(f,fill((16,10,14),a))
 def s_soup(g,x,c,t):  # 45-51
     g.bg('warm');g.motes(t,.4);a=1-pr(x,c[3]-.4,.8)
     if a>0:
-        g.glow(0,110,700,(240,150,80),.3*a);X=0
-        crone(g,-420,470,560,a*pr(x,c[1]-.4,1.4));g.bowl(60,60,440,(150,170,150),t,1.3,a*pr(x,.3,1.4),(150,84,44))
-        g.tx("※中国の民間伝承。諸説あり",700,340,24,DIM,a*pr(x,2,1),'g')
+        g.c.drawRect(skia.Rect.MakeXYWH(g.L,g.T,g.W,g.H),fill((6,5,6),a));still(g,'img/mengpo.png',a*pr(x,.2,2.2),1.02+.05*min(1,x/14),.3,.35)
+        g.c.drawRect(skia.Rect.MakeXYWH(g.L,g.T,g.W,g.H),skia.Paint(Shader=grad((60,0),(700,0),[C((8,6,6),0),C((8,6,6),.55*a)])))
+        g.tx("※中国の民間伝承。諸説あり",g.R-50,g.B-40,24,DIM,a*pr(x,2,1),'g','r')
         g.pop(x,c[1]+.7,"孟婆湯",560,-190,96,GOLD,a);g.pop(x,c[1]+1.1,"もうばとう",560,-275,32,DIM,a,'B');g.pop(x,c[2]+.2,"飲めば、忘れる",560,-70,46,WHITE,a,'B')
     b=pr(x,c[3]-.2,1)*(1-pr(x,c[5]-.4,.8))
     if b>0:
